@@ -1,0 +1,3145 @@
+/* =========================================================
+   SNICT — BOOKING HISTORY
+   PREMIUM / MODERN / RESPONSIVE
+========================================================= */
+
+.booking-history-page {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 8% 12%,
+      rgba(8, 126, 164, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 92% 30%,
+      rgba(22, 163, 177, 0.08),
+      transparent 30%
+    ),
+    #f5fafc;
+
+  color: #102a35;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.booking-history-hero {
+  position: relative;
+
+  min-height: 350px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #042d3a 0%,
+      #07566b 50%,
+      #0782a7 100%
+    );
+
+  color: #ffffff;
+}
+
+
+.booking-history-hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  right: -260px;
+  top: -390px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(88, 222, 244, 0.13);
+
+  filter: blur(4px);
+
+  animation:
+    heroOrb 8s ease-in-out infinite;
+}
+
+
+.booking-history-hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  left: -250px;
+  bottom: -300px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  animation:
+    heroOrbTwo 10s ease-in-out infinite;
+}
+
+
+.booking-history-hero-glow {
+  position: absolute;
+
+  width: 240px;
+  height: 240px;
+
+  right: 17%;
+  bottom: -150px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  filter: blur(2px);
+}
+
+
+.booking-history-hero-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(
+    1180px,
+    calc(100% - 40px)
+  );
+
+  margin: auto;
+
+  animation:
+    heroContentIn
+    0.7s
+    cubic-bezier(.2,.8,.2,1);
+}
+
+
+.booking-history-hero-content span {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 9px 15px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.22);
+
+  border-radius: 999px;
+
+  background:
+    rgba(255,255,255,.09);
+
+  color:
+    rgba(255,255,255,.92);
+
+  font-size: 12px;
+
+  font-weight: 900;
+
+  letter-spacing: 2px;
+
+  backdrop-filter: blur(10px);
+}
+
+
+.booking-history-hero-content h1 {
+  margin: 22px 0 13px;
+
+  color: #ffffff;
+
+  font-size: clamp(
+    44px,
+    6vw,
+    70px
+  );
+
+  line-height: 1;
+
+  letter-spacing: -2.5px;
+
+  font-weight: 900;
+}
+
+
+.booking-history-hero-content p {
+  max-width: 680px;
+
+  margin: 0;
+
+  color:
+    rgba(255,255,255,.78);
+
+  font-size: 18px;
+
+  line-height: 1.75;
+
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.booking-history-container {
+  width: min(
+    1180px,
+    calc(100% - 40px)
+  );
+
+  margin: auto;
+
+  padding: 58px 0 100px;
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.booking-history-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 30px;
+}
+
+
+.booking-history-summary > div {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 25px;
+
+  border:
+    1px solid
+    #deebef;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,.92);
+
+  box-shadow:
+    0 12px 38px
+    rgba(8,71,88,.065);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+
+.booking-history-summary > div::after {
+  content: "";
+
+  position: absolute;
+
+  width: 90px;
+  height: 90px;
+
+  right: -35px;
+  bottom: -45px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(8,126,164,.06);
+}
+
+
+.booking-history-summary > div:hover {
+  transform:
+    translateY(-4px);
+
+  box-shadow:
+    0 18px 45px
+    rgba(8,71,88,.11);
+}
+
+
+.booking-history-summary span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #718992;
+
+  font-size: 12px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+}
+
+
+.booking-history-summary strong {
+  display: block;
+
+  color: #073d4e;
+
+  font-size: 34px;
+
+  line-height: 1;
+
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   BOOKING LIST
+========================================================= */
+
+.booking-history-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   BOOKING CARD
+========================================================= */
+
+.booking-history-card {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    66px minmax(0,1fr) 315px;
+
+  gap: 24px;
+
+  align-items: center;
+
+  padding: 28px;
+
+  border:
+    1px solid
+    #dfebef;
+
+  border-radius: 24px;
+
+  background:
+    rgba(255,255,255,.96);
+
+  box-shadow:
+    0 14px 45px
+    rgba(5,57,72,.065);
+
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    border-color .28s ease;
+
+  animation:
+    bookingCardIn
+    .55s
+    cubic-bezier(.2,.8,.2,1)
+    both;
+}
+
+
+.booking-history-card:nth-child(2) {
+  animation-delay: .06s;
+}
+
+.booking-history-card:nth-child(3) {
+  animation-delay: .12s;
+}
+
+.booking-history-card:nth-child(4) {
+  animation-delay: .18s;
+}
+
+.booking-history-card:nth-child(5) {
+  animation-delay: .24s;
+}
+
+
+.booking-history-card:hover {
+  transform:
+    translateY(-5px);
+
+  border-color:
+    #b7dce6;
+
+  box-shadow:
+    0 22px 55px
+    rgba(5,57,72,.12);
+}
+
+
+/* =========================================================
+   PAYMENT STATE
+========================================================= */
+
+.booking-history-card.verification {
+  border-color:
+    #93d5e2;
+}
+
+
+.booking-history-card.pending {
+  border-color:
+    #efd397;
+}
+
+
+.booking-history-card.verified {
+  border-color:
+    #9cdbb7;
+}
+
+
+.booking-history-card.rejected {
+  border-color:
+    #e9b0b0;
+}
+
+
+/* =========================================================
+   EVENT ICON
+========================================================= */
+
+.booking-history-event-icon {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 19px;
+
+  color: #087ea4;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eaf9fc,
+      #d7f1f6
+    );
+
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(8,126,164,.06);
+
+  transition:
+    transform .25s ease;
+}
+
+
+.booking-history-card:hover
+.booking-history-event-icon {
+  transform:
+    rotate(-4deg)
+    scale(1.06);
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.booking-history-main {
+  min-width: 0;
+}
+
+
+.booking-history-top {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 11px;
+
+  flex-wrap: wrap;
+}
+
+
+.booking-code {
+  color: #718790;
+
+  font-size: 12px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.2px;
+}
+
+
+.booking-event-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: .5px;
+}
+
+
+.booking-event-status.upcoming {
+  color: #087ea4;
+
+  background: #e8f7fb;
+}
+
+
+.booking-event-status.ongoing {
+  color: #21834a;
+
+  background: #eaf8ef;
+}
+
+
+.booking-event-status.past {
+  color: #63757c;
+
+  background: #edf1f3;
+}
+
+
+.booking-history-main h2 {
+  margin: 0 0 9px;
+
+  color: #103b48;
+
+  font-size: 25px;
+
+  line-height: 1.25;
+
+  font-weight: 900;
+
+  letter-spacing: -.4px;
+}
+
+
+.booking-doctor {
+  margin: 0 0 16px;
+
+  color: #57737d;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   META
+========================================================= */
+
+.booking-history-meta {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 18px;
+}
+
+
+.booking-history-meta span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: #637b84;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+
+  font-weight: 600;
+}
+
+
+.booking-history-meta svg {
+  color: #087ea4;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   VERIFICATION NOTE
+========================================================= */
+
+.verification-note {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 18px;
+
+  padding: 12px 14px;
+
+  border:
+    1px solid
+    #b8e1e8;
+
+  border-radius: 12px;
+
+  background:
+    #effbfd;
+
+  color: #08657b;
+
+  font-size: 13px;
+
+  font-weight: 650;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   RIGHT PAYMENT
+========================================================= */
+
+.booking-history-payment {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  gap: 10px;
+}
+
+
+.booking-history-price {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 3px;
+
+  color: #08485a;
+}
+
+
+.booking-history-price strong {
+  font-size: 29px;
+
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   BOOKING STATUS
+========================================================= */
+
+.booking-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  align-self: flex-end;
+
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: .5px;
+}
+
+
+.booking-status.payment_pending {
+  color: #956400;
+
+  background: #fff6df;
+}
+
+
+.booking-status.confirmed {
+  color: #23814b;
+
+  background: #e9f8ef;
+}
+
+
+.booking-status.completed {
+  color: #087ea4;
+
+  background: #eaf7fb;
+}
+
+
+.booking-status.rejected {
+  color: #b33a3a;
+
+  background: #fff0f0;
+}
+
+
+/* =========================================================
+   PAYMENT BADGE
+========================================================= */
+
+.booking-payment-badge {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 14px;
+
+  border-radius: 14px;
+
+  border: 1px solid;
+}
+
+
+.booking-payment-badge svg {
+  flex-shrink: 0;
+}
+
+
+.booking-payment-badge div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+
+.booking-payment-badge strong {
+  font-size: 12px;
+
+  font-weight: 900;
+
+  letter-spacing: .5px;
+}
+
+
+.booking-payment-badge span {
+  font-size: 12px;
+
+  line-height: 1.35;
+
+  font-weight: 600;
+}
+
+
+.booking-payment-badge.pending {
+  border-color: #f0d59a;
+
+  background: #fffaf0;
+
+  color: #936300;
+}
+
+
+.booking-payment-badge.verification {
+  border-color: #8ed3df;
+
+  background:
+    linear-gradient(
+      135deg,
+      #effcff,
+      #e5f8fb
+    );
+
+  color: #05647b;
+
+  box-shadow:
+    0 7px 22px
+    rgba(8,126,164,.08);
+}
+
+
+.booking-payment-badge.verification svg {
+  animation:
+    verificationPulse
+    2s ease-in-out infinite;
+}
+
+
+.booking-payment-badge.verified {
+  border-color: #9bdab5;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f0fbf4,
+      #e9f8ef
+    );
+
+  color: #207a46;
+}
+
+
+.booking-payment-badge.rejected {
+  border-color: #edb5b5;
+
+  background: #fff4f4;
+
+  color: #b33939;
+}
+
+
+@keyframes verificationPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .55;
+    transform: scale(1.12);
+  }
+
+}
+
+
+/* =========================================================
+   ACTION BUTTON
+========================================================= */
+
+.booking-history-view {
+  width: 100%;
+
+  min-height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 12px 16px;
+
+  border-radius: 13px;
+
+  background: #edf8fb;
+
+  color: #087ea4;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 900;
+
+  border: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform .22s ease,
+    background .22s ease,
+    box-shadow .22s ease;
+}
+
+
+.booking-history-view:hover {
+  transform:
+    translateY(-2px);
+
+  background: #087ea4;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 24px
+    rgba(8,126,164,.18);
+}
+
+
+/* =========================================================
+   COMPLETE PAYMENT
+========================================================= */
+
+.booking-history-view.payment-required {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #087ea4,
+      #075c73
+    );
+
+  box-shadow:
+    0 8px 25px
+    rgba(8,126,164,.20);
+}
+
+
+.booking-history-view.payment-required:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #075c73,
+      #06485a
+    );
+}
+
+
+/* =========================================================
+   PAYMENT SUBMITTED
+========================================================= */
+
+.booking-history-view.payment-submitted {
+  color: #05647b;
+
+  background: #e8f7fb;
+
+  border:
+    1px solid
+    #b3dfe7;
+}
+
+
+/* =========================================================
+   VIEW EVENT PASS
+========================================================= */
+
+.booking-history-view.payment-verified,
+.booking-pass-button {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #198b51,
+      #126d3e
+    );
+
+  box-shadow:
+    0 9px 25px
+    rgba(25,139,81,.20);
+}
+
+
+.booking-history-view.payment-verified:hover,
+.booking-pass-button:hover {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #157b47,
+      #0d5b34
+    );
+
+  box-shadow:
+    0 13px 30px
+    rgba(25,139,81,.27);
+}
+
+
+.booking-pass-button {
+  border: 0;
+
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   REJECTED
+========================================================= */
+
+.booking-history-view.payment-rejected {
+  color: #b33a3a;
+
+  background: #fff0f0;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.booking-history-empty {
+  max-width: 650px;
+
+  margin: 60px auto;
+
+  padding: 70px 35px;
+
+  text-align: center;
+
+  border:
+    1px solid
+    #e0ecef;
+
+  border-radius: 26px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 18px 55px
+    rgba(5,57,72,.07);
+
+  animation:
+    bookingCardIn
+    .6s
+    ease both;
+}
+
+
+.booking-empty-icon {
+  width: 86px;
+  height: 86px;
+
+  margin:
+    0 auto 22px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 24px;
+
+  background: #e9f8fc;
+
+  color: #087ea4;
+}
+
+
+.booking-history-empty > span {
+  color: #087ea4;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.8px;
+}
+
+
+.booking-history-empty h2 {
+  margin: 13px 0 9px;
+
+  color: #123f4d;
+
+  font-size: 31px;
+
+  font-weight: 900;
+}
+
+
+.booking-history-empty p {
+  max-width: 500px;
+
+  margin:
+    0 auto 27px;
+
+  color: #738890;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+
+.booking-empty-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  min-height: 46px;
+
+  padding: 0 20px;
+
+  border-radius: 13px;
+
+  color: #ffffff;
+
+  background: #087ea4;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 900;
+
+  transition:
+    transform .22s ease,
+    background .22s ease;
+}
+
+
+.booking-empty-button:hover {
+  color: #ffffff;
+
+  background: #075c73;
+
+  transform:
+    translateY(-2px);
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.booking-history-state {
+  min-height: 350px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+
+.booking-history-state p {
+  color: #71858c;
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+
+.booking-history-spinner {
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 15px;
+
+  border:
+    4px solid
+    #d9edf2;
+
+  border-top-color:
+    #087ea4;
+
+  border-radius: 50%;
+
+  animation:
+    bookingSpin
+    .8s
+    linear infinite;
+}
+
+
+@keyframes bookingSpin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.booking-history-state.error {
+  padding: 55px 25px;
+
+  border:
+    1px solid
+    #efc4c4;
+
+  border-radius: 22px;
+
+  background: #fff8f8;
+
+  color: #b33a3a;
+}
+
+
+.booking-history-state.error h3 {
+  margin: 15px 0 7px;
+
+  color: #923737;
+
+  font-size: 22px;
+}
+
+
+.booking-history-state.error p {
+  max-width: 550px;
+
+  margin:
+    0 auto 22px;
+
+  color: #866b6b;
+
+  font-size: 15px;
+}
+
+
+.booking-history-state.error button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 44px;
+
+  padding: 0 17px;
+
+  border: 0;
+
+  border-radius: 11px;
+
+  background: #087ea4;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   EVENT PASS MODAL
+========================================================= */
+
+.booking-pass-modal {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 24px;
+
+  background:
+    rgba(2, 25, 33, .78);
+
+  backdrop-filter:
+    blur(12px);
+
+  -webkit-backdrop-filter:
+    blur(12px);
+
+  animation:
+    bookingPassFadeIn
+    .25s ease-out;
+}
+
+
+/* =========================================================
+   PASS CARD
+========================================================= */
+
+.booking-pass-card {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 620px;
+
+  max-height: 94vh;
+
+  overflow-y: auto;
+
+  border-radius: 28px;
+
+  background: #ffffff;
+
+  border:
+    1px solid
+    rgba(255,255,255,.8);
+
+  box-shadow:
+    0 40px 100px
+    rgba(0,0,0,.35);
+
+  animation:
+    bookingPassSlideUp
+    .42s
+    cubic-bezier(.16,1,.3,1);
+}
+
+
+/* =========================================================
+   PASS HEADER
+========================================================= */
+
+.booking-pass-header {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 32px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #042d3a,
+      #075b70 52%,
+      #0784a7
+    );
+}
+
+
+.booking-pass-header::before {
+  content: "";
+
+  position: absolute;
+
+  width: 330px;
+  height: 330px;
+
+  right: -150px;
+  top: -200px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(100,225,243,.14);
+
+  animation:
+    passOrb
+    7s
+    ease-in-out infinite;
+}
+
+
+.booking-pass-header::after {
+  content: "";
+
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  left: -100px;
+  bottom: -130px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.07);
+}
+
+
+.booking-pass-header-top {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+
+.booking-pass-eyebrow {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color:
+    rgba(255,255,255,.68);
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: 2.2px;
+}
+
+
+.booking-pass-header h2 {
+  max-width: 480px;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 30px;
+
+  line-height: 1.2;
+
+  font-weight: 900;
+
+  letter-spacing: -.5px;
+}
+
+
+.booking-pass-close {
+  position: relative;
+
+  z-index: 3;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  background:
+    rgba(255,255,255,.12);
+
+  cursor: pointer;
+
+  transition:
+    transform .25s ease,
+    background .25s ease;
+}
+
+
+.booking-pass-close:hover {
+  transform:
+    rotate(90deg);
+
+  background:
+    rgba(255,255,255,.23);
+}
+
+
+/* =========================================================
+   PASS BODY
+========================================================= */
+
+.booking-pass-body {
+  padding: 32px;
+}
+
+
+/* =========================================================
+   USER
+========================================================= */
+
+.booking-pass-user {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  margin-bottom: 27px;
+
+  padding-bottom: 25px;
+
+  border-bottom:
+    1px dashed
+    #d2e1e6;
+}
+
+
+.booking-pass-user-image,
+.booking-pass-user-placeholder {
+  width: 82px;
+  height: 82px;
+
+  flex-shrink: 0;
+
+  border-radius: 20px;
+}
+
+
+.booking-pass-user-image {
+  object-fit: cover;
+
+  border:
+    3px solid
+    #e5f5f8;
+
+  box-shadow:
+    0 7px 20px
+    rgba(5,57,72,.13);
+
+  transition:
+    transform .25s ease;
+}
+
+
+.booking-pass-user-image:hover {
+  transform:
+    scale(1.04);
+}
+
+
+.booking-pass-user-placeholder {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #087ea4;
+
+  background:
+    #e9f8fc;
+}
+
+
+.booking-pass-field-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #7b9199;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+}
+
+
+.booking-pass-user-name {
+  display: block;
+
+  color: #103b48;
+
+  font-size: 22px;
+
+  line-height: 1.3;
+
+  font-weight: 900;
+}
+
+
+.booking-pass-username {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #70868e;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   PASS GRID
+========================================================= */
+
+.booking-pass-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap: 14px;
+}
+
+
+.booking-pass-field {
+  min-width: 0;
+
+  padding: 16px;
+
+  border:
+    1px solid
+    #e0ebee;
+
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fbfdfe,
+      #f6fafb
+    );
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+
+.booking-pass-field:hover {
+  transform:
+    translateY(-2px);
+
+  border-color:
+    #bcdce4;
+
+  box-shadow:
+    0 7px 20px
+    rgba(8,71,88,.06);
+}
+
+
+.booking-pass-field > span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #78909c;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+
+.booking-pass-field > strong {
+  display: block;
+
+  color: #103b48;
+
+  font-size: 15px;
+
+  line-height: 1.45;
+
+  font-weight: 800;
+
+  word-break: break-word;
+}
+
+
+/* =========================================================
+   VALIDITY
+========================================================= */
+
+.booking-pass-validity {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 21px;
+
+  padding: 16px 17px;
+
+  border:
+    1px solid
+    #bce2ca;
+
+  border-radius: 15px;
+
+  color: #247c48;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f0fbf4,
+      #eaf8ef
+    );
+
+  overflow: hidden;
+}
+
+
+.booking-pass-validity::after {
+  content: "";
+
+  position: absolute;
+
+  width: 100px;
+  height: 100px;
+
+  right: -45px;
+  top: -55px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(36,124,72,.06);
+}
+
+
+.booking-pass-validity svg {
+  position: relative;
+
+  z-index: 1;
+
+  flex-shrink: 0;
+}
+
+
+.booking-pass-validity div {
+  position: relative;
+
+  z-index: 1;
+}
+
+
+.booking-pass-validity strong {
+  display: block;
+
+  margin-bottom: 3px;
+
+  font-size: 14px;
+
+  font-weight: 900;
+}
+
+
+.booking-pass-validity span {
+  display: block;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   PASS FOOTER
+========================================================= */
+
+.booking-pass-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 18px;
+
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top:
+    1px dashed
+    #d3e1e5;
+}
+
+
+.booking-pass-valid {
+  display: block;
+
+  color: #237a48;
+
+  font-size: 15px;
+
+  font-weight: 900;
+}
+
+
+.booking-pass-print {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 45px;
+
+  padding: 0 18px;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #075d72,
+      #064b5e
+    );
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 20px
+    rgba(5,93,114,.18);
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+
+.booking-pass-print:hover {
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 11px 25px
+    rgba(5,93,114,.25);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes bookingCardIn {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+@keyframes bookingPassFadeIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes bookingPassSlideUp {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(45px)
+      scale(.94);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+
+@keyframes heroContentIn {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+@keyframes heroOrb {
+
+  0%,
+  100% {
+    transform:
+      translate(0,0)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-25px,30px)
+      scale(1.08);
+  }
+
+}
+
+
+@keyframes heroOrbTwo {
+
+  0%,
+  100% {
+    transform:
+      translate(0,0);
+  }
+
+  50% {
+    transform:
+      translate(25px,-20px);
+  }
+
+}
+
+
+@keyframes passOrb {
+
+  0%,
+  100% {
+    transform:
+      scale(1)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      scale(1.12)
+      rotate(10deg);
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 1050px
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .booking-history-card {
+    grid-template-columns:
+      62px minmax(0,1fr) 270px;
+  }
+
+  .booking-history-main h2 {
+    font-size: 23px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 900px
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .booking-history-summary {
+    grid-template-columns:
+      repeat(2,1fr);
+  }
+
+
+  .booking-history-card {
+    grid-template-columns:
+      62px minmax(0,1fr);
+  }
+
+
+  .booking-history-payment {
+    grid-column:
+      1 / -1;
+
+    align-items:
+      stretch;
+
+    padding-top: 19px;
+
+    border-top:
+      1px solid
+      #edf2f4;
+  }
+
+
+  .booking-history-price {
+    justify-content:
+      flex-start;
+  }
+
+
+  .booking-status {
+    align-self:
+      flex-start;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 700px
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .booking-history-hero {
+    min-height: 300px;
+  }
+
+
+  .booking-history-container {
+    width:
+      calc(100% - 28px);
+
+    padding:
+      38px 0 65px;
+  }
+
+
+  .booking-history-hero-content {
+    width:
+      calc(100% - 30px);
+  }
+
+
+  .booking-history-hero-content h1 {
+    font-size: 44px;
+
+    letter-spacing:
+      -1.8px;
+  }
+
+
+  .booking-history-hero-content p {
+    font-size: 16px;
+  }
+
+
+  .booking-history-card {
+    grid-template-columns: 1fr;
+
+    gap: 17px;
+
+    padding: 22px;
+
+    border-radius: 20px;
+  }
+
+
+  .booking-history-event-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+
+  .booking-history-main h2 {
+    font-size: 22px;
+  }
+
+
+  .booking-history-meta {
+    gap: 11px;
+  }
+
+
+  .booking-history-meta span {
+    font-size: 13px;
+  }
+
+
+  .booking-history-price strong {
+    font-size: 26px;
+  }
+
+
+  .booking-pass-modal {
+    padding: 13px;
+  }
+
+
+  .booking-pass-card {
+    border-radius: 22px;
+  }
+
+
+  .booking-pass-header {
+    padding:
+      25px 21px;
+  }
+
+
+  .booking-pass-body {
+    padding:
+      23px 21px;
+  }
+
+
+  .booking-pass-header h2 {
+    font-size: 25px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 520px
+========================================================= */
+
+@media (max-width: 520px) {
+
+  .booking-history-summary {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-history-summary > div {
+    padding: 21px;
+  }
+
+
+  .booking-history-summary strong {
+    font-size: 30px;
+  }
+
+
+  .booking-history-hero {
+    min-height: 270px;
+  }
+
+
+  .booking-history-hero-content h1 {
+    font-size: 39px;
+  }
+
+
+  .booking-history-hero-content p {
+    font-size: 15px;
+
+    line-height: 1.6;
+  }
+
+
+  .booking-history-card {
+    padding: 19px;
+
+    border-radius: 18px;
+  }
+
+
+  .booking-history-main h2 {
+    font-size: 20px;
+  }
+
+
+  .booking-doctor {
+    font-size: 14px;
+  }
+
+
+  .booking-history-meta {
+    flex-direction:
+      column;
+
+    align-items:
+      flex-start;
+
+    gap: 8px;
+  }
+
+
+  .booking-history-payment {
+    gap: 9px;
+  }
+
+
+  .booking-payment-badge {
+    padding:
+      12px;
+  }
+
+
+  .booking-history-view {
+    min-height: 49px;
+
+    font-size: 14px;
+  }
+
+
+  /* PASS */
+
+  .booking-pass-header {
+    padding:
+      22px 18px;
+  }
+
+
+  .booking-pass-body {
+    padding:
+      20px 18px;
+  }
+
+
+  .booking-pass-header h2 {
+    font-size: 22px;
+  }
+
+
+  .booking-pass-user {
+    gap: 13px;
+
+    margin-bottom: 21px;
+
+    padding-bottom: 20px;
+  }
+
+
+  .booking-pass-user-image,
+  .booking-pass-user-placeholder {
+    width: 67px;
+    height: 67px;
+
+    border-radius: 17px;
+  }
+
+
+  .booking-pass-user-name {
+    font-size: 18px;
+  }
+
+
+  .booking-pass-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .booking-pass-field {
+    padding: 14px;
+  }
+
+
+  .booking-pass-field > strong {
+    font-size: 14px;
+  }
+
+
+  .booking-pass-footer {
+    flex-direction:
+      column;
+
+    align-items:
+      stretch;
+  }
+
+
+  .booking-pass-print {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.booking-history-view:focus-visible,
+.booking-pass-button:focus-visible,
+.booking-pass-close:focus-visible,
+.booking-pass-print:focus-visible,
+.booking-empty-button:focus-visible {
+  outline:
+    3px solid
+    rgba(8,126,164,.35);
+
+  outline-offset:
+    3px;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      .01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    scroll-behavior:
+      auto !important;
+
+    transition-duration:
+      .01ms !important;
+  }
+
+}
+
+
+/* =========================================================
+   PRINT EVENT PASS
+========================================================= */
+
+@media print {
+
+  body * {
+    visibility:
+      hidden !important;
+  }
+
+
+  .booking-pass-modal,
+  .booking-pass-modal * {
+    visibility:
+      visible !important;
+  }
+
+
+  .booking-pass-modal {
+    position:
+      absolute !important;
+
+    inset:
+      0 !important;
+
+    padding:
+      0 !important;
+
+    background:
+      #ffffff !important;
+
+    backdrop-filter:
+      none !important;
+  }
+
+
+  .booking-pass-card {
+    width:
+      100% !important;
+
+    max-width:
+      560px !important;
+
+    max-height:
+      none !important;
+
+    margin:
+      20px auto !important;
+
+    overflow:
+      visible !important;
+
+    border:
+      1px solid
+      #d8e2e6 !important;
+
+    box-shadow:
+      none !important;
+
+    animation:
+      none !important;
+  }
+
+
+  .booking-pass-header {
+    -webkit-print-color-adjust:
+      exact;
+
+    print-color-adjust:
+      exact;
+  }
+
+
+  .booking-pass-close,
+  .booking-pass-print {
+    display:
+      none !important;
+  }
+
+}
+
+/* =========================================================
+   SNICT — PREMIUM MOTION UPGRADE
+   Added without changing the existing class structure
+========================================================= */
+
+:root {
+  --snict-cyan: #087ea4;
+  --snict-cyan-dark: #075c73;
+  --snict-teal: #0a9bad;
+  --snict-ink: #073d4e;
+  --snict-glass: rgba(255, 255, 255, .72);
+  --snict-line: rgba(8, 126, 164, .14);
+  --snict-shadow-premium: 0 24px 70px rgba(5, 57, 72, .10);
+}
+
+/* Smooth page reveal */
+.booking-history-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 5% 5%, rgba(8,126,164,.13), transparent 27%),
+    radial-gradient(circle at 95% 18%, rgba(22,163,177,.10), transparent 25%),
+    linear-gradient(180deg, #f8fcfd 0%, #f2f8fa 100%);
+  animation: snictPageReveal .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Ambient animated light */
+.booking-history-page::before,
+.booking-history-page::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(8px);
+  opacity: .55;
+}
+
+.booking-history-page::before {
+  top: 20%;
+  left: -230px;
+  background: radial-gradient(circle, rgba(8,126,164,.10), transparent 68%);
+  animation: snictAmbientLeft 12s ease-in-out infinite;
+}
+
+.booking-history-page::after {
+  right: -220px;
+  bottom: 8%;
+  background: radial-gradient(circle, rgba(22,163,177,.10), transparent 68%);
+  animation: snictAmbientRight 15s ease-in-out infinite;
+}
+
+/* =========================================================
+   HERO — PREMIUM GLASS + LIGHT SWEEP
+========================================================= */
+
+.booking-history-hero {
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.08);
+}
+
+.booking-history-hero::before {
+  transform-origin: center;
+}
+
+.booking-history-hero-content span {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 8px 30px rgba(0,0,0,.08);
+  animation:
+    snictBadgeIn .7s .08s cubic-bezier(.2,.8,.2,1) both,
+    snictBadgeFloat 4s 1s ease-in-out infinite;
+}
+
+.booking-history-hero-content span::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -70%;
+  width: 42%;
+  height: 180%;
+  transform: rotate(22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.34),
+    transparent
+  );
+  animation: snictGlassSweep 4.8s 1.3s ease-in-out infinite;
+}
+
+.booking-history-hero-content h1 {
+  text-shadow: 0 10px 35px rgba(0,0,0,.13);
+  animation:
+    heroContentIn .7s .08s cubic-bezier(.2,.8,.2,1) both,
+    snictHeroTextFloat 5s 1.1s ease-in-out infinite;
+}
+
+.booking-history-hero-content p {
+  animation: heroContentIn .7s .18s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* =========================================================
+   SUMMARY CARDS — STAGGER + SHINE
+========================================================= */
+
+.booking-history-summary > div {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--snict-shadow-premium);
+  animation: snictSummaryIn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.booking-history-summary > div:nth-child(1) { animation-delay: .08s; }
+.booking-history-summary > div:nth-child(2) { animation-delay: .14s; }
+.booking-history-summary > div:nth-child(3) { animation-delay: .20s; }
+.booking-history-summary > div:nth-child(4) { animation-delay: .26s; }
+
+.booking-history-summary > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255,255,255,.62) 48%,
+    transparent 72%
+  );
+  transform: translateX(-125%);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.booking-history-summary > div:hover::before {
+  transform: translateX(125%);
+}
+
+.booking-history-summary > div strong {
+  transition: transform .3s ease, color .3s ease;
+}
+
+.booking-history-summary > div:hover strong {
+  transform: translateY(-2px);
+  color: var(--snict-cyan);
+}
+
+/* =========================================================
+   BOOKING CARDS — PREMIUM LIFT + BORDER GLOW
+========================================================= */
+
+.booking-history-card {
+  overflow: hidden;
+  box-shadow: var(--snict-shadow-premium);
+  will-change: transform;
+}
+
+.booking-history-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255,255,255,.40),
+      transparent 30%,
+      transparent 70%,
+      rgba(8,126,164,.035)
+    );
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.booking-history-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 28%;
+  height: 100%;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.52),
+    transparent
+  );
+  transition: left .75s cubic-bezier(.2,.8,.2,1);
+}
+
+.booking-history-card:hover::before {
+  opacity: 1;
+}
+
+.booking-history-card:hover::after {
+  left: 125%;
+}
+
+.booking-history-card:hover {
+  transform: translateY(-7px) scale(1.003);
+}
+
+.booking-history-card.verification {
+  box-shadow:
+    0 20px 60px rgba(8,126,164,.11),
+    inset 0 0 0 1px rgba(8,126,164,.025);
+}
+
+.booking-history-card.verification::before {
+  opacity: 1;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(8,126,164,.035),
+      transparent 35%,
+      rgba(8,126,164,.035)
+    );
+}
+
+/* Event icon floating */
+.booking-history-event-icon {
+  box-shadow:
+    inset 0 0 0 1px rgba(8,126,164,.07),
+    0 9px 25px rgba(8,126,164,.08);
+  animation: snictIconFloat 4s ease-in-out infinite;
+}
+
+.booking-history-card:hover .booking-history-event-icon {
+  animation: none;
+}
+
+/* Booking title becomes more alive */
+.booking-history-main h2 {
+  transition: color .25s ease, transform .25s ease;
+}
+
+.booking-history-card:hover .booking-history-main h2 {
+  color: var(--snict-cyan-dark);
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   STATUS BADGES — MICRO ANIMATIONS
+========================================================= */
+
+.booking-event-status,
+.booking-status {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.booking-history-card:hover .booking-event-status,
+.booking-history-card:hover .booking-status {
+  transform: translateY(-1px);
+}
+
+.booking-history-card.verification .booking-status {
+  animation: snictStatusPulse 2.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   PAYMENT PANEL — GLASS / GLOW
+========================================================= */
+
+.booking-history-payment {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-payment-badge {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(5,57,72,.045);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.booking-payment-badge::after {
+  content: "";
+  position: absolute;
+  top: -70%;
+  left: -55%;
+  width: 35%;
+  height: 220%;
+  transform: rotate(22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.55),
+    transparent
+  );
+  animation: snictPaymentSweep 5.5s 1.5s ease-in-out infinite;
+}
+
+.booking-payment-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(5,57,72,.08);
+}
+
+.booking-history-price strong {
+  transition: transform .3s ease, color .3s ease;
+}
+
+.booking-history-card:hover .booking-history-price strong {
+  transform: scale(1.025);
+  color: var(--snict-cyan);
+}
+
+/* =========================================================
+   BUTTONS — PREMIUM MAGNETIC FEEL
+========================================================= */
+
+.booking-history-view,
+.booking-empty-button,
+.booking-pass-print,
+.booking-pass-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.booking-history-view::before,
+.booking-empty-button::before,
+.booking-pass-print::before,
+.booking-pass-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -110%;
+  width: 70%;
+  height: 100%;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.28),
+    transparent
+  );
+  transition: left .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.booking-history-view:hover::before,
+.booking-empty-button:hover::before,
+.booking-pass-print:hover::before,
+.booking-pass-button:hover::before {
+  left: 135%;
+}
+
+.booking-history-view svg,
+.booking-empty-button svg,
+.booking-pass-print svg,
+.booking-pass-button svg {
+  transition: transform .28s ease;
+}
+
+.booking-history-view:hover svg,
+.booking-empty-button:hover svg,
+.booking-pass-print:hover svg,
+.booking-pass-button:hover svg {
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.booking-history-empty {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--snict-shadow-premium);
+}
+
+.booking-history-empty::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: -130px;
+  right: -90px;
+  border-radius: 50%;
+  background: rgba(8,126,164,.055);
+  animation: snictEmptyOrb 8s ease-in-out infinite;
+}
+
+.booking-empty-icon {
+  box-shadow: 0 15px 40px rgba(8,126,164,.09);
+  animation: snictEmptyIcon 3.5s ease-in-out infinite;
+}
+
+/* =========================================================
+   EVENT PASS MODAL — PREMIUM ENTRANCE
+========================================================= */
+
+.booking-pass-modal {
+  background:
+    radial-gradient(circle at 50% 15%, rgba(8,126,164,.15), transparent 38%),
+    rgba(2,25,33,.78);
+}
+
+.booking-pass-card {
+  transform-origin: center bottom;
+  box-shadow:
+    0 45px 120px rgba(0,0,0,.38),
+    0 0 0 1px rgba(255,255,255,.08);
+}
+
+.booking-pass-header {
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.08);
+}
+
+.booking-pass-header h2 {
+  animation: snictPassTitleIn .5s .12s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.booking-pass-close {
+  box-shadow: 0 7px 22px rgba(0,0,0,.08);
+}
+
+.booking-pass-user-image,
+.booking-pass-user-placeholder {
+  animation: snictPassUserIn .55s .18s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.booking-pass-field {
+  animation: snictFieldIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.booking-pass-grid .booking-pass-field:nth-child(1) { animation-delay: .08s; }
+.booking-pass-grid .booking-pass-field:nth-child(2) { animation-delay: .13s; }
+.booking-pass-grid .booking-pass-field:nth-child(3) { animation-delay: .18s; }
+.booking-pass-grid .booking-pass-field:nth-child(4) { animation-delay: .23s; }
+.booking-pass-grid .booking-pass-field:nth-child(5) { animation-delay: .28s; }
+.booking-pass-grid .booking-pass-field:nth-child(6) { animation-delay: .33s; }
+
+.booking-pass-validity {
+  animation:
+    snictFieldIn .5s .36s cubic-bezier(.2,.8,.2,1) both,
+    snictValidityGlow 2.8s 1s ease-in-out infinite;
+}
+
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+
+@keyframes snictPageReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes snictAmbientLeft {
+  0%, 100% {
+    transform: translate3d(0,0,0) scale(1);
+  }
+  50% {
+    transform: translate3d(80px,-30px,0) scale(1.16);
+  }
+}
+
+@keyframes snictAmbientRight {
+  0%, 100% {
+    transform: translate3d(0,0,0) scale(1);
+  }
+  50% {
+    transform: translate3d(-70px,35px,0) scale(1.12);
+  }
+}
+
+@keyframes snictBadgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes snictBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes snictGlassSweep {
+  0%, 62%, 100% {
+    left: -70%;
+  }
+  80% {
+    left: 135%;
+  }
+}
+
+@keyframes snictHeroTextFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes snictSummaryIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes snictIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes snictStatusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(8,126,164,0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(8,126,164,.055);
+  }
+}
+
+@keyframes snictPaymentSweep {
+  0%, 68%, 100% {
+    left: -55%;
+  }
+  83% {
+    left: 135%;
+  }
+}
+
+@keyframes snictEmptyOrb {
+  0%, 100% {
+    transform: translate(0,0) scale(1);
+  }
+  50% {
+    transform: translate(-20px,15px) scale(1.1);
+  }
+}
+
+@keyframes snictEmptyIcon {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+@keyframes snictPassTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snictPassUserIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes snictFieldIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snictValidityGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(36,124,72,0);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgba(36,124,72,.08);
+  }
+}
+
+/* =========================================================
+   BETTER FOCUS + ACTIVE STATES
+========================================================= */
+
+.booking-history-card:focus-within {
+  border-color: rgba(8,126,164,.35);
+  box-shadow:
+    0 20px 60px rgba(5,57,72,.11),
+    0 0 0 4px rgba(8,126,164,.055);
+}
+
+.booking-history-view:active,
+.booking-empty-button:active,
+.booking-pass-print:active,
+.booking-pass-button:active {
+  transform: translateY(0) scale(.97);
+}
+
+/* =========================================================
+   RESPONSIVE MOTION TUNING
+========================================================= */
+
+@media (max-width: 700px) {
+  .booking-history-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .booking-history-page::before,
+  .booking-history-page::after {
+    opacity: .35;
+  }
+
+  .booking-history-summary > div::before,
+  .booking-history-card::after {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .booking-history-hero-content h1 {
+    animation: heroContentIn .7s .08s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .booking-history-card {
+    box-shadow: 0 14px 38px rgba(5,57,72,.075);
+  }
+
+  .booking-history-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .booking-pass-validity {
+    animation:
+      snictFieldIn .5s .25s cubic-bezier(.2,.8,.2,1) both,
+      snictValidityGlow 3s 1s ease-in-out infinite;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION — KEEP ACCESSIBLE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-history-page,
+  .booking-history-page *,
+  .booking-history-page *::before,
+  .booking-history-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .booking-history-card:hover,
+  .booking-history-summary > div:hover {
+    transform: none !important;
+  }
+}
