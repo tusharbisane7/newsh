@@ -440,12 +440,78 @@ const getCommitteeImage = (member) => {
 // Backend returns memberName
 // =========================================================
 
+// =========================================================
+// GET COMMITTEE NAME
+// =========================================================
+// Updated SNICT committee structure:
+//
+// 1. Commercial Course Director Faculty
+// 2. Office Bearers
+// 3. Organizing Committee
+// 4. Scientific Committee
+//
+// Supports both the new database names and the old names/slugs
+// so existing committee records continue to display correctly.
+// =========================================================
+
 const getCommitteeName = (
   member
 ) => {
-  return (
+  const rawName =
     member?.committeeName ||
     member?.committee_name ||
+    member?.committee ||
+    "";
+
+  const normalizedName = String(rawName)
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
+
+  const committeeMap = {
+    // NEW NAMES
+    "commercial course director faculty":
+      "COMMERCIAL COURSE DIRECTOR FACULTY",
+
+    "office bearers":
+      "OFFICE BEARERS",
+
+    "organizing committee":
+      "ORGANIZING COMMITTEE",
+
+    "scientific committee":
+      "SCIENTIFIC COMMITTEE",
+
+    // OLD NAMES -> NEW DISPLAY NAMES
+    "placement":
+      "COMMERCIAL COURSE DIRECTOR FACULTY",
+
+    "placement committee":
+      "COMMERCIAL COURSE DIRECTOR FACULTY",
+
+    "working":
+      "OFFICE BEARERS",
+
+    "working committee":
+      "OFFICE BEARERS",
+
+    "academic":
+      "ORGANIZING COMMITTEE",
+
+    "academic committee":
+      "ORGANIZING COMMITTEE",
+
+    "compliance":
+      "SCIENTIFIC COMMITTEE",
+
+    "compliance committee":
+      "SCIENTIFIC COMMITTEE",
+  };
+
+  return (
+    committeeMap[normalizedName] ||
+    rawName ||
     "SNICT Committee"
   );
 };
@@ -1246,15 +1312,15 @@ function Home() {
       committeeMembers,
     ]);
 
+
   // =========================================================
-  // PROTECTED EVENT NAVIGATION
+  // PROTECTED MEMBERSHIP NAVIGATION
   // =========================================================
-  // Event booking is available only to logged-in users.
-  // If the visitor is not logged in, show the login/signup
-  // popup instead of opening the event page.
+  // Logged out  -> show LoginRequiredModal
+  // Logged in   -> open membership page
   // =========================================================
 
-  const handleProtectedEventNavigation = (path) => {
+  const handleBecomeMember = () => {
 
     if (authLoading) {
       return;
@@ -1265,7 +1331,7 @@ function Home() {
       return;
     }
 
-    navigate(path);
+    navigate("/membership");
   };
 
   // =========================================================
@@ -1330,23 +1396,17 @@ function Home() {
 
             <div className="hero-actions">
 
-              {!authLoading &&
-                !user && (
-
-                  <Link
-                    to="/signup"
-                    className="hero-primary-btn"
-                  >
-
-                    Become a Member
-
-                    <ArrowRight
-                      size={18}
-                    />
-
-                  </Link>
-
-                )}
+              {!authLoading && !user && (
+                <button
+                  type="button"
+                  className="hero-primary-btn"
+                  onClick={handleBecomeMember}
+                  aria-label="Become a Member"
+                >
+                  Become a Member
+                  <ArrowRight size={18} />
+                </button>
+              )}
 
               <Link
                 to="/about"
@@ -2029,6 +2089,7 @@ function Home() {
 
       {/* =====================================================
           EVENTS
+          Public: visible to logged-in and logged-out users
       ===================================================== */}
 
       <section className="home-events-section">
@@ -2067,13 +2128,6 @@ function Home() {
             <Link
               to="/events"
               className="home-events-view-all"
-              onClick={(eventClick) => {
-                if (authLoading || !user) {
-                  eventClick.preventDefault();
-                  setShowLoginModal(true);
-                  return;
-                }
-              }}
             >
 
               View All Events
@@ -2366,13 +2420,6 @@ function Home() {
                             <Link
                               to={`/events/${event.id}`}
                               className="home-event-link"
-                              onClick={(eventClick) => {
-                                if (authLoading || !user) {
-                                  eventClick.preventDefault();
-                                  setShowLoginModal(true);
-                                  return;
-                                }
-                              }}
                             >
 
                               View Event
@@ -2431,10 +2478,11 @@ function Home() {
 
               <p>
 
-                Meet the professionals working
-                together to strengthen SNICT
-                through education, innovation
-                and collaboration.
+                Meet the professionals leading
+                SNICT through education,
+                professional development,
+                scientific collaboration
+                and innovation.
 
               </p>
 
@@ -2727,13 +2775,6 @@ function Home() {
           <Link
             to="/events"
             className="events-btn"
-            onClick={(eventClick) => {
-              if (authLoading || !user) {
-                eventClick.preventDefault();
-                setShowLoginModal(true);
-                return;
-              }
-            }}
           >
 
             Explore Events
@@ -2750,67 +2791,57 @@ function Home() {
           MEMBERSHIP CTA
       ===================================================== */}
 
-      <section className="membership-cta">
+      {!authLoading && !user && (
+        <section className="membership-cta">
 
-        <div className="section-container membership-container">
+          <div className="section-container membership-container">
 
-          <div className="membership-content">
+            <div className="membership-content">
 
-            <span className="section-label">
-              JOIN SNICT
-            </span>
-
-            <h2>
-
-              Be part of the
-
-              <span>
-                {" "}professional community.
+              <span className="section-label">
+                JOIN SNICT
               </span>
 
-            </h2>
+              <h2>
+                Be part of the
+                <span>
+                  {" "}professional community.
+                </span>
+              </h2>
 
-            <p>
+              <p>
+                Connect with cardiovascular
+                technologists and contribute to
+                a community focused on learning,
+                collaboration and advancing
+                cardiovascular care.
+              </p>
 
-              Connect with cardiovascular
-              technologists and contribute to
-              a community focused on learning,
-              collaboration and advancing
-              cardiovascular care.
+            </div>
 
-            </p>
+            <button
+              type="button"
+              className="membership-btn"
+              onClick={handleBecomeMember}
+            >
+              Become a Member
+              <ArrowRight size={18} />
+            </button>
 
           </div>
 
-          {!authLoading &&
-            !user && (
-
-              <Link
-                to="/signup"
-                className="membership-btn"
-              >
-
-                Create Your Account
-
-                <ArrowRight
-                  size={18}
-                />
-
-              </Link>
-
-            )}
-
-        </div>
-
-      </section>
+        </section>
+      )}
 
       {/* =====================================================
           LOGIN REQUIRED POPUP
           ===================================================== */}
-      <LoginRequiredModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-      />
+      {!authLoading && !user && (
+        <LoginRequiredModal
+          isOpen={showLoginModal}
+          onClose={() => setShowLoginModal(false)}
+        />
+      )}
 
     </main>
 

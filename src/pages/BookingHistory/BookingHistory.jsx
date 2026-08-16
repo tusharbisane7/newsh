@@ -1,4 +1,10 @@
-import { useEffect, useState } from "react";
+
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 import {
   CalendarDays,
@@ -16,8 +22,9 @@ import {
   XCircle,
   Ticket,
   UserCircle,
-  X,
-  Download,
+  QrCode,
+  UserCheck,
+  Circle,
 } from "lucide-react";
 
 import {
@@ -30,13 +37,14 @@ import { useAuth } from "../../context/AuthContext";
 
 import "./BookingHistory.css";
 
+// =========================================================
+// COMPONENT
+// =========================================================
 
 function BookingHistory() {
-
   const navigate = useNavigate();
 
   const { user } = useAuth();
-
 
   // =========================================================
   // STATE
@@ -51,130 +59,129 @@ function BookingHistory() {
   const [error, setError] =
     useState("");
 
-  const [selectedPass, setSelectedPass] =
-    useState(null);
-
+  const [refreshing, setRefreshing] =
+    useState(false);
 
   // =========================================================
   // LOAD BOOKINGS
   // =========================================================
 
-  useEffect(() => {
+  const loadBookings = useCallback(
+    async (showFullLoader = true) => {
+      try {
+        if (showFullLoader) {
+          setLoading(true);
+        }
 
-    loadBookings();
+        setError("");
 
-  }, []);
+        const response =
+          await api.get(
+            "/bookings"
+          );
 
+        if (
+          response.data?.success
+        ) {
+          setBookings(
+            Array.isArray(
+              response.data.bookings
+            )
+              ? response.data.bookings
+              : []
+          );
+        } else {
+          setBookings([]);
 
-  const loadBookings = async () => {
-
-    try {
-
-      setLoading(true);
-
-      setError("");
-
-
-      const response =
-        await api.get(
-          "/bookings"
+          setError(
+            response.data?.message ||
+              "Unable to load bookings."
+          );
+        }
+      } catch (error) {
+        console.error(
+          "Booking history error:",
+          error
         );
 
+        if (
+          error.response?.status ===
+          401
+        ) {
+          navigate(
+            "/login",
+            {
+              state: {
+                from:
+                  "/booking-history",
+              },
+            }
+          );
 
-      if (
-        response.data?.success
-      ) {
-
-        setBookings(
-          response.data.bookings ||
-            []
-        );
-
-      } else {
-
-        setBookings([]);
+          return;
+        }
 
         setError(
-          response.data?.message ||
-            "Unable to load bookings."
+          error.response?.data?.message ||
+            "Unable to load booking history."
         );
-
+      } finally {
+        if (showFullLoader) {
+          setLoading(false);
+        }
       }
+    },
+    [navigate]
+  );
 
-    } catch (error) {
+  // =========================================================
+  // INITIAL LOAD
+  // =========================================================
 
-      console.error(
-        "Booking history error:",
-        error
-      );
+  useEffect(() => {
+    loadBookings(true);
+  }, [loadBookings]);
 
+  // =========================================================
+  // REFRESH
+  // =========================================================
 
-      // =====================================================
-      // LOGIN REQUIRED
-      // =====================================================
+  const handleRefresh =
+    async () => {
+      try {
+        setRefreshing(true);
 
-      if (
-        error.response?.status ===
-        401
-      ) {
-
-        navigate(
-          "/login",
-          {
-            state: {
-              from:
-                "/booking-history",
-            },
-          }
-        );
-
-        return;
+        await loadBookings(false);
+      } finally {
+        setRefreshing(false);
       }
-
-
-      setError(
-        error.response?.data?.message ||
-          "Unable to load booking history."
-      );
-
-    } finally {
-
-      setLoading(false);
-
-    }
-
-  };
-
+    };
 
   // =========================================================
   // FORMAT DATE
   // =========================================================
 
-  const formatDate = (date) => {
-
+  const formatDate = (
+    date
+  ) => {
     if (!date) {
       return "-";
     }
 
-
     const value =
-      date
-        .toString()
-        .slice(0, 10);
-
+      String(date).slice(
+        0,
+        10
+      );
 
     const parts =
       value.split("-");
 
-
     if (
       parts.length !== 3
     ) {
-
       return value;
-
     }
-
 
     const [
       year,
@@ -182,14 +189,12 @@ function BookingHistory() {
       day,
     ] = parts;
 
-
     const dateObject =
       new Date(
         Number(year),
         Number(month) - 1,
         Number(day)
       );
-
 
     return dateObject.toLocaleDateString(
       "en-IN",
@@ -199,82 +204,96 @@ function BookingHistory() {
         year: "numeric",
       }
     );
-
   };
-
 
   // =========================================================
   // FORMAT TIME
   // =========================================================
 
-  const formatTime = (time) => {
-
+  const formatTime = (
+    time
+  ) => {
     if (!time) {
       return "-";
     }
 
-
     const value =
-      time
-        .toString()
-        .slice(0, 5);
-
+      String(time).slice(
+        0,
+        5
+      );
 
     const parts =
       value.split(":");
 
-
     if (
       parts.length < 2
     ) {
-
       return value;
-
     }
-
 
     let hour =
       Number(parts[0]);
 
-
     const minute =
       parts[1];
-
 
     if (
       Number.isNaN(hour)
     ) {
-
       return value;
-
     }
-
 
     const suffix =
       hour >= 12
         ? "PM"
         : "AM";
 
-
     hour =
       hour % 12 || 12;
 
-
     return `${hour}:${minute} ${suffix}`;
-
   };
 
+  // =========================================================
+  // FORMAT DATETIME
+  // =========================================================
+
+  const formatDateTime = (
+    value
+  ) => {
+    if (!value) {
+      return "-";
+    }
+
+    try {
+      return new Date(
+        value
+      ).toLocaleString(
+        "en-IN",
+        {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        }
+      );
+    } catch {
+      return String(value);
+    }
+  };
 
   // =========================================================
   // FORMAT STATUS
   // =========================================================
 
-  const formatStatus = (status) => {
-
+  const formatStatus = (
+    status
+  ) => {
     if (!status) {
       return "Unknown";
     }
-
 
     return String(status)
       .replaceAll(
@@ -286,9 +305,7 @@ function BookingHistory() {
         (letter) =>
           letter.toUpperCase()
       );
-
   };
-
 
   // =========================================================
   // EVENT STATUS
@@ -296,97 +313,76 @@ function BookingHistory() {
 
   const getEventStatus =
     (booking) => {
-
       if (
         booking?.event_status
       ) {
-
         return booking.event_status;
-
       }
-
 
       if (
         !booking?.event_date
       ) {
-
         return null;
-
       }
 
-
       try {
-
         const date =
-          booking.event_date
-            .toString()
-            .slice(0, 10);
-
+          String(
+            booking.event_date
+          ).slice(
+            0,
+            10
+          );
 
         const start =
-          booking.start_time
-            ?.toString()
-            .slice(0, 8) ||
-          "00:00:00";
-
+          String(
+            booking.start_time ||
+              "00:00:00"
+          ).slice(
+            0,
+            8
+          );
 
         const end =
-          booking.end_time
-            ?.toString()
-            .slice(0, 8) ||
-          "23:59:59";
-
+          String(
+            booking.end_time ||
+              "23:59:59"
+          ).slice(
+            0,
+            8
+          );
 
         const eventStart =
           new Date(
             `${date}T${start}+05:30`
           );
 
-
         const eventEnd =
           new Date(
             `${date}T${end}+05:30`
           );
 
-
         const now =
           new Date();
-
 
         if (
           now < eventStart
         ) {
-
           return "upcoming";
-
         }
-
 
         if (
           now >= eventStart &&
           now <= eventEnd
         ) {
-
           return "ongoing";
-
         }
 
-
         return "past";
-
-      } catch (error) {
-
-        console.error(
-          "Event status error:",
-          error
-        );
-
+      } catch {
         return null;
-
       }
-
     };
-
 
   // =========================================================
   // PAYMENT STATE
@@ -394,13 +390,11 @@ function BookingHistory() {
 
   const getPaymentState =
     (booking) => {
-
       const paymentStatus =
         String(
           booking?.payment_status ||
             "pending"
         ).toLowerCase();
-
 
       const bookingStatus =
         String(
@@ -408,11 +402,7 @@ function BookingHistory() {
             ""
         ).toLowerCase();
 
-
-      // -----------------------------------------------------
-      // VERIFIED / PAID
-      // -----------------------------------------------------
-
+      // VERIFIED
       if (
         paymentStatus ===
           "verified" ||
@@ -421,50 +411,29 @@ function BookingHistory() {
         bookingStatus ===
           "confirmed"
       ) {
-
         return "verified";
-
       }
 
-
-      // -----------------------------------------------------
       // SUBMITTED
-      // -----------------------------------------------------
-
       if (
         paymentStatus ===
         "submitted"
       ) {
-
         return "verification";
-
       }
 
-
-      // -----------------------------------------------------
       // REJECTED
-      // -----------------------------------------------------
-
       if (
         paymentStatus ===
           "rejected" ||
         bookingStatus ===
           "rejected"
       ) {
-
         return "rejected";
-
       }
 
-
-      // -----------------------------------------------------
-      // PAYMENT PENDING
-      // -----------------------------------------------------
-
       return "pending";
-
     };
-
 
   // =========================================================
   // PAYMENT COMPLETED
@@ -472,37 +441,120 @@ function BookingHistory() {
 
   const isPaymentCompleted =
     (booking) => {
-
-      const paymentStatus =
-        String(
-          booking?.payment_status ||
-            ""
-        ).toLowerCase();
-
-
-      const bookingStatus =
-        String(
-          booking?.booking_status ||
-            ""
-        ).toLowerCase();
-
-
       return (
-        paymentStatus === "paid" ||
-        paymentStatus === "verified" ||
-        bookingStatus === "confirmed"
+        getPaymentState(
+          booking
+        ) === "verified"
       );
-
     };
 
+  // =========================================================
+  // ATTENDANCE STATUS
+  // =========================================================
+
+  const getAttendanceStatus =
+    (booking) => {
+      const status =
+        String(
+          booking?.attendance_status ||
+            booking?.attendanceStatus ||
+            booking?.attendance?.status ||
+            "not_present"
+        ).toLowerCase();
+
+      if (
+        status === "present" ||
+        status === "marked_present"
+      ) {
+        return "present";
+      }
+
+      return "not_present";
+    };
 
   // =========================================================
-  // GET PROFILE IMAGE
+  // ATTENDANCE CODE
   // =========================================================
 
-  const getProfileImage = () => {
+  const getAttendanceCode =
+    (booking) => {
+      return (
+        booking?.attendance_code ||
+        booking?.attendanceCode ||
+        booking?.attendance?.code ||
+        booking?.attendance?.attendanceCode ||
+        ""
+      );
+    };
 
+  // =========================================================
+  // ATTENDANCE MARKED TIME
+  // =========================================================
+
+  const getAttendanceMarkedAt =
+    (booking) => {
+      return (
+        booking?.attendance_marked_at ||
+        booking?.attendanceMarkedAt ||
+        booking?.attendance?.markedAt ||
+        booking?.attendance?.marked_at ||
+        null
+      );
+    };
+
+  // =========================================================
+  // ATTENDANCE OBJECT
+  // =========================================================
+
+  const getAttendance =
+    (booking) => {
+      return (
+        booking?.attendance ||
+        null
+      );
+    };
+
+  // =========================================================
+  // USER NAME
+  // =========================================================
+
+  const getUserName =
+    (pass = null) => {
+      return (
+        pass?.full_name ||
+        pass?.fullName ||
+        pass?.user_name ||
+        pass?.userName ||
+        user?.fullName ||
+        user?.name ||
+        "SNICT Member"
+      );
+    };
+
+  // =========================================================
+  // USER ID
+  // =========================================================
+
+  const getUserId =
+    (pass = null) => {
+      return (
+        pass?.user_id ||
+        pass?.userId ||
+        user?.id ||
+        ""
+      );
+    };
+
+  // =========================================================
+  // PROFILE IMAGE
+  // =========================================================
+
+  const getProfileImage = (
+    pass = null
+  ) => {
     return (
+      pass?.profile_image_url ||
+      pass?.profileImageUrl ||
       user?.profileImageUrl ||
       user?.profile_image_url ||
       user?.photoUrl ||
@@ -510,68 +562,304 @@ function BookingHistory() {
       user?.avatar ||
       null
     );
-
   };
 
-
   // =========================================================
-  // PASS VALIDITY
-  // =========================================================
-
-  const getPassValidity =
-    (booking) => {
-
-      if (
-        !booking?.event_date
-      ) {
-
-        return "Valid for registered event";
-
-      }
-
-
-      return `Valid only on ${formatDate(
-        booking.event_date
-      )}`;
-
-    };
-
-
-  // =========================================================
-  // VIEW PASS
+  // EVENT ID
   // =========================================================
 
-  const handleViewPass =
-    (booking) => {
-
-      if (
-        !isPaymentCompleted(
-          booking
-        )
-      ) {
-
-        return;
-
-      }
-
-
-      setSelectedPass(
-        booking
+  const getEventId =
+    (pass) => {
+      return (
+        pass?.event_id ||
+        pass?.eventId ||
+        pass?.event?.id ||
+        ""
       );
-
     };
 
+  // =========================================================
+  // BOOKING ID
+  // =========================================================
+
+  const getBookingId =
+    (pass) => {
+      return (
+        pass?.booking_id ||
+        pass?.bookingId ||
+        pass?.id ||
+        ""
+      );
+    };
 
   // =========================================================
-  // CLOSE PASS
+  // BOOKING / PAYMENT AMOUNT
   // =========================================================
 
-  const closePass = () => {
+  const getBookingAmount =
+    (booking) => {
+      const amount =
+        booking?.amount ??
+        booking?.payment_amount ??
+        booking?.paymentAmount ??
+        booking?.price ??
+        booking?.event_price ??
+        booking?.eventPrice ??
+        booking?.event?.price ??
+        0;
 
-    setSelectedPass(null);
+      const numericAmount =
+        Number(amount);
 
+      return Number.isFinite(
+        numericAmount
+      )
+        ? numericAmount
+        : 0;
+    };
+
+  // =========================================================
+  // ATTENDANCE CODE COPY
+  // =========================================================
+
+  const copyAttendanceCode =
+    async (code) => {
+      if (!code) {
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(
+          code
+        );
+
+        setCopiedAttendanceCode(
+          true
+        );
+
+        setTimeout(() => {
+          setCopiedAttendanceCode(
+            false
+          );
+        }, 2000);
+      } catch (error) {
+        console.error(
+          "Attendance code copy error:",
+          error
+        );
+      }
+    };
+
+  // =========================================================
+  // QR PAYLOAD
+  // =========================================================
+  //
+  // This is the important part for the new
+  // attendance system.
+  //
+  // Admin scanner will receive:
+  //
+  // type
+  // bookingId
+  // eventId
+  // passToken
+  // attendanceCode
+  //
+  // =========================================================
+
+  const getQrPayload =
+    (pass) => {
+      if (!pass) {
+        return "";
+      }
+
+      // =====================================================
+      // BACKEND GENERATED PAYLOAD
+      // =====================================================
+
+      if (
+        pass.qr_payload
+      ) {
+        return pass.qr_payload;
+      }
+
+      if (
+        pass.qrPayload
+      ) {
+        return pass.qrPayload;
+      }
+
+      // =====================================================
+      // BACKEND QR OBJECT
+      // =====================================================
+
+      if (
+        pass.qr_data
+      ) {
+        try {
+          return JSON.stringify(
+            pass.qr_data
+          );
+        } catch {
+          return "";
+        }
+      }
+
+      if (
+        pass.qrData
+      ) {
+        try {
+          return JSON.stringify(
+            pass.qrData
+          );
+        } catch {
+          return "";
+        }
+      }
+
+      // =====================================================
+      // VALUES
+      // =====================================================
+
+      const attendanceCode =
+        getAttendanceCode(
+          pass
+        ) ||
+        pass?.attendance?.attendance_code ||
+        "";
+
+      const bookingId =
+        getBookingId(
+          pass
+        );
+
+      const eventId =
+        getEventId(
+          pass
+        );
+
+      const passToken =
+        pass?.pass_token ||
+        pass?.passToken ||
+        pass?.token ||
+        "";
+
+      const bookingCode =
+        pass?.booking_code ||
+        pass?.bookingCode ||
+        pass?.booking?.booking_code ||
+        "";
+
+      const eventName =
+        pass?.event_name ||
+        pass?.event_title ||
+        pass?.title ||
+        pass?.event?.title ||
+        "";
+
+      // =====================================================
+      // NEW ATTENDANCE QR PAYLOAD
+      // =====================================================
+
+      const payload = {
+        type:
+          "SNICT_EVENT_PASS",
+
+        bookingId,
+
+        eventId,
+
+        passToken,
+
+        attendanceCode,
+
+        bookingCode,
+
+        userId:
+          getUserId(
+            pass
+          ),
+
+        userName:
+          getUserName(
+            pass
+          ),
+
+        eventName,
+
+        eventDate:
+          pass?.event_date ||
+          "",
+
+        startTime:
+          pass?.start_time ||
+          "",
+
+        endTime:
+          pass?.end_time ||
+          "",
+
+        venue:
+          pass?.venue ||
+          "",
+      };
+
+      return JSON.stringify(
+        payload
+      );
+    };
+
+  // =========================================================
+  // QR IMAGE
+  // =========================================================
+
+  const getQrImageUrl =
+    (pass) => {
+      const payload =
+        getQrPayload(
+          pass
+        );
+
+      if (!payload) {
+        return "";
+      }
+
+      return (
+        "https://api.qrserver.com/v1/create-qr-code/" +
+        "?size=300x300" +
+        "&margin=10" +
+        "&data=" +
+        encodeURIComponent(
+          payload
+        )
+      );
+    };
+
+  // =========================================================
+  // OPEN EVENT PASS PAGE
+  // =========================================================
+
+  const handleViewPass = (booking) => {
+    if (!isPaymentCompleted(booking)) {
+      return;
+    }
+
+    const bookingId =
+      booking?.id ||
+      booking?.booking_id ||
+      booking?.bookingId;
+
+    if (!bookingId) {
+      setError("Booking ID is missing.");
+      return;
+    }
+
+    setError("");
+
+    navigate(`/event-pass/${bookingId}`, {
+      state: { booking },
+    });
   };
-
 
   // =========================================================
   // PAYMENT BADGE
@@ -580,32 +868,22 @@ function BookingHistory() {
   const PaymentBadge = ({
     booking,
   }) => {
-
     const state =
       getPaymentState(
         booking
       );
 
-
-    // =====================================================
-    // VERIFIED
-    // =====================================================
-
     if (
       state ===
       "verified"
     ) {
-
       return (
-
         <div className="booking-payment-badge verified">
-
           <CheckCircle2
             size={15}
           />
 
           <div>
-
             <strong>
               PAYMENT VERIFIED
             </strong>
@@ -613,35 +891,22 @@ function BookingHistory() {
             <span>
               Booking confirmed
             </span>
-
           </div>
-
         </div>
-
       );
-
     }
-
-
-    // =====================================================
-    // WAITING
-    // =====================================================
 
     if (
       state ===
       "verification"
     ) {
-
       return (
-
         <div className="booking-payment-badge verification">
-
           <Hourglass
             size={15}
           />
 
           <div>
-
             <strong>
               WAITING FOR VERIFICATION
             </strong>
@@ -649,35 +914,22 @@ function BookingHistory() {
             <span>
               Payment submitted successfully
             </span>
-
           </div>
-
         </div>
-
       );
-
     }
-
-
-    // =====================================================
-    // REJECTED
-    // =====================================================
 
     if (
       state ===
       "rejected"
     ) {
-
       return (
-
         <div className="booking-payment-badge rejected">
-
           <XCircle
             size={15}
           />
 
           <div>
-
             <strong>
               PAYMENT REJECTED
             </strong>
@@ -685,30 +937,18 @@ function BookingHistory() {
             <span>
               Contact SNICT administration
             </span>
-
           </div>
-
         </div>
-
       );
-
     }
 
-
-    // =====================================================
-    // PENDING
-    // =====================================================
-
     return (
-
       <div className="booking-payment-badge pending">
-
         <CreditCard
           size={15}
         />
 
         <div>
-
           <strong>
             PAYMENT PENDING
           </strong>
@@ -716,140 +956,138 @@ function BookingHistory() {
           <span>
             Complete payment to confirm
           </span>
-
         </div>
-
       </div>
-
     );
-
   };
 
-
   // =========================================================
-  // ACTION LABEL
-  // =========================================================
-
-  const getActionLabel =
-    (booking) => {
-
-      const state =
-        getPaymentState(
-          booking
-        );
-
-
-      if (
-        state ===
-        "pending"
-      ) {
-
-        return "Complete Payment";
-
-      }
-
-
-      if (
-        state ===
-        "verification"
-      ) {
-
-        return "View Payment";
-
-      }
-
-
-      if (
-        state ===
-        "verified"
-      ) {
-
-        return "View Event Pass";
-
-      }
-
-
-      if (
-        state ===
-        "rejected"
-      ) {
-
-        return "View Payment";
-
-      }
-
-
-      return "View Details";
-
-    };
-
-
-  // =========================================================
-  // ACTION CLASS
+  // ATTENDANCE BADGE
   // =========================================================
 
-  const getActionClass =
-    (booking) => {
+  const AttendanceBadge = ({
+    booking,
+  }) => {
+    if (
+      !isPaymentCompleted(
+        booking
+      )
+    ) {
+      return null;
+    }
 
-      const state =
-        getPaymentState(
-          booking
-        );
+    const status =
+      getAttendanceStatus(
+        booking
+      );
 
+    const markedAt =
+      getAttendanceMarkedAt(
+        booking
+      );
 
-      if (
-        state ===
-        "pending"
-      ) {
+    if (
+      status ===
+      "present"
+    ) {
+      return (
+        <div className="booking-attendance-badge present">
+          <UserCheck
+            size={15}
+          />
 
-        return "booking-history-view payment-required";
+          <div>
+            <strong>
+              ATTENDANCE MARKED
+            </strong>
 
-      }
+            <span>
+              {markedAt
+                ? formatDateTime(
+                    markedAt
+                  )
+                : "Present at event"}
+            </span>
+          </div>
+        </div>
+      );
+    }
 
+    return (
+      <div className="booking-attendance-badge not-present">
+        <QrCode
+          size={15}
+        />
 
-      if (
-        state ===
-        "verification"
-      ) {
+        <div>
+          <strong>
+            ATTENDANCE PENDING
+          </strong>
 
-        return "booking-history-view payment-submitted";
+          <span>
+            Scan QR at event entrance
+          </span>
+        </div>
+      </div>
+    );
+  };
 
-      }
+  // =========================================================
+  // SUMMARY
+  // =========================================================
 
+  const summary =
+    useMemo(() => {
+      const confirmed =
+        bookings.filter(
+          (booking) =>
+            getPaymentState(
+              booking
+            ) ===
+            "verified"
+        ).length;
 
-      if (
-        state ===
-        "verified"
-      ) {
+      const waiting =
+        bookings.filter(
+          (booking) =>
+            getPaymentState(
+              booking
+            ) ===
+            "verification"
+        ).length;
 
-        return "booking-history-view payment-verified";
+      const pending =
+        bookings.filter(
+          (booking) =>
+            getPaymentState(
+              booking
+            ) ===
+            "pending"
+        ).length;
 
-      }
+      const present =
+        bookings.filter(
+          (booking) =>
+            getAttendanceStatus(
+              booking
+            ) ===
+            "present"
+        ).length;
 
-
-      if (
-        state ===
-        "rejected"
-      ) {
-
-        return "booking-history-view payment-rejected";
-
-      }
-
-
-      return "booking-history-view";
-
-    };
-
+      return {
+        confirmed,
+        waiting,
+        pending,
+        present,
+      };
+    }, [bookings]);
 
   // =========================================================
   // LOADING
   // =========================================================
 
   if (loading) {
-
     return (
-
       <main className="booking-history-page">
 
         <section className="booking-history-hero">
@@ -868,14 +1106,13 @@ function BookingHistory() {
 
             <p>
               View your event registrations,
-              payment details and booking
-              status in one place.
+              payment details, passes and
+              attendance status in one place.
             </p>
 
           </div>
 
         </section>
-
 
         <section className="booking-history-container">
 
@@ -892,20 +1129,15 @@ function BookingHistory() {
         </section>
 
       </main>
-
     );
-
   }
-
 
   // =========================================================
   // MAIN
   // =========================================================
 
   return (
-
     <main className="booking-history-page">
-
 
       {/* =====================================================
           HERO
@@ -927,14 +1159,13 @@ function BookingHistory() {
 
           <p>
             View your event registrations,
-            payment details and booking
-            status in one place.
+            payment details, event passes
+            and attendance status in one place.
           </p>
 
         </div>
 
       </section>
-
 
       {/* =====================================================
           CONTENT
@@ -942,56 +1173,90 @@ function BookingHistory() {
 
       <section className="booking-history-container">
 
+        {/* ===================================================
+            TOOLBAR
+        =================================================== */}
+
+        <div className="booking-history-toolbar">
+
+          <div>
+            <span>
+              EVENT REGISTRATIONS
+            </span>
+
+            <h2>
+              Booking History
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            className="booking-history-refresh"
+            onClick={
+              handleRefresh
+            }
+            disabled={
+              refreshing
+            }
+          >
+            <RefreshCw
+              size={16}
+              className={
+                refreshing
+                  ? "booking-refresh-spin"
+                  : ""
+              }
+            />
+
+            {refreshing
+              ? "Refreshing..."
+              : "Refresh"}
+          </button>
+
+        </div>
 
         {/* ===================================================
             ERROR
         =================================================== */}
 
-        {!loading &&
-          error && (
+        {error && (
+          <div className="booking-history-state error">
 
-            <div className="booking-history-state error">
+            <AlertCircle
+              size={32}
+            />
 
-              <AlertCircle
-                size={32}
+            <h3>
+              Unable to Load Bookings
+            </h3>
+
+            <p>
+              {error}
+            </p>
+
+            <button
+              type="button"
+              onClick={() =>
+                loadBookings(true)
+              }
+            >
+              <RefreshCw
+                size={16}
               />
 
-              <h3>
-                Unable to Load Bookings
-              </h3>
+              Try Again
+            </button>
 
-              <p>
-                {error}
-              </p>
-
-              <button
-                type="button"
-                onClick={
-                  loadBookings
-                }
-              >
-
-                <RefreshCw
-                  size={16}
-                />
-
-                Try Again
-
-              </button>
-
-            </div>
-
-          )}
-
+          </div>
+        )}
 
         {/* ===================================================
             EMPTY
         =================================================== */}
 
-        {!loading &&
-          !error &&
-          bookings.length === 0 && (
-
+        {!error &&
+          bookings.length ===
+            0 && (
             <div className="booking-history-empty">
 
               <div className="booking-empty-icon">
@@ -1019,40 +1284,32 @@ function BookingHistory() {
                 to="/events"
                 className="booking-empty-button"
               >
-
                 Explore Events
 
                 <ArrowRight
                   size={16}
                 />
-
               </Link>
 
             </div>
-
           )}
-
 
         {/* ===================================================
             BOOKING LIST
         =================================================== */}
 
-        {!loading &&
-          !error &&
-          bookings.length > 0 && (
-
+        {!error &&
+          bookings.length >
+            0 && (
             <div className="booking-history-list">
-
 
               {/* =================================================
                   SUMMARY
               ================================================= */}
 
-              <div className="booking-history-summary">
-
+              {/* <div className="booking-history-summary">
 
                 <div>
-
                   <span>
                     TOTAL BOOKINGS
                   </span>
@@ -1060,83 +1317,52 @@ function BookingHistory() {
                   <strong>
                     {bookings.length}
                   </strong>
-
                 </div>
 
-
                 <div>
-
                   <span>
                     CONFIRMED
                   </span>
 
                   <strong>
-
-                    {
-                      bookings.filter(
-                        (booking) =>
-                          getPaymentState(
-                            booking
-                          ) ===
-                          "verified"
-                      ).length
-                    }
-
+                    {summary.confirmed}
                   </strong>
-
                 </div>
 
-
                 <div>
-
                   <span>
                     WAITING
                   </span>
 
                   <strong>
-
-                    {
-                      bookings.filter(
-                        (booking) =>
-                          getPaymentState(
-                            booking
-                          ) ===
-                          "verification"
-                      ).length
-                    }
-
+                    {summary.waiting}
                   </strong>
-
                 </div>
 
-
                 <div>
-
                   <span>
                     PAYMENT PENDING
                   </span>
 
                   <strong>
-
-                    {
-                      bookings.filter(
-                        (booking) =>
-                          getPaymentState(
-                            booking
-                          ) ===
-                          "pending"
-                      ).length
-                    }
-
+                    {summary.pending}
                   </strong>
-
                 </div>
 
-              </div>
+                <div>
+                  <span>
+                    PRESENT
+                  </span>
 
+                  <strong>
+                    {summary.present}
+                  </strong>
+                </div>
+
+              </div> */}
 
               {/* =================================================
-                  BOOKING CARDS
+                  CARDS
               ================================================= */}
 
               {bookings.map(
@@ -1147,29 +1373,38 @@ function BookingHistory() {
                       booking
                     );
 
-
                   const amount =
-                    Number(
-                      booking.amount ||
-                        0
+                    getBookingAmount(
+                      booking
                     );
-
 
                   const paymentState =
                     getPaymentState(
                       booking
                     );
 
+                  const attendanceStatus =
+                    getAttendanceStatus(
+                      booking
+                    );
+
+                  const attendanceCode =
+                    getAttendanceCode(
+                      booking
+                    );
+
+                  const attendanceMarkedAt =
+                    getAttendanceMarkedAt(
+                      booking
+                    );
 
                   return (
-
                     <article
                       className={`booking-history-card ${paymentState}`}
                       key={
                         booking.id
                       }
                     >
-
 
                       {/* =========================================
                           EVENT ICON
@@ -1183,73 +1418,53 @@ function BookingHistory() {
 
                       </div>
 
-
                       {/* =========================================
                           MAIN
                       ========================================= */}
 
                       <div className="booking-history-main">
 
-
                         <div className="booking-history-top">
 
                           <span className="booking-code">
-
                             {booking.booking_code ||
                               `BOOKING #${booking.id}`}
-
                           </span>
 
-
                           {eventStatus && (
-
                             <span
                               className={`booking-event-status ${eventStatus}`}
                             >
-
                               {formatStatus(
                                 eventStatus
                               )}
-
                             </span>
-
                           )}
 
                         </div>
 
-
                         <h2>
-
                           {booking.title ||
                             booking.event_title ||
+                            booking.event_name ||
                             "SNICT Event"}
-
                         </h2>
 
-
                         {booking.doctor_name && (
-
                           <p className="booking-doctor">
-
                             {booking.doctor_name}
 
                             {booking.specialization &&
                               ` • ${booking.specialization}`}
-
                           </p>
-
                         )}
-
 
                         {/* EVENT DETAILS */}
 
                         <div className="booking-history-meta">
 
-
                           {booking.event_date && (
-
                             <span>
-
                               <CalendarDays
                                 size={15}
                               />
@@ -1257,16 +1472,11 @@ function BookingHistory() {
                               {formatDate(
                                 booking.event_date
                               )}
-
                             </span>
-
                           )}
 
-
                           {booking.start_time && (
-
                             <span>
-
                               <Clock3
                                 size={15}
                               />
@@ -1275,33 +1485,29 @@ function BookingHistory() {
                                 booking.start_time
                               )}
 
+                              {booking.end_time &&
+                                ` - ${formatTime(
+                                  booking.end_time
+                                )}`}
                             </span>
-
                           )}
 
-
                           {booking.venue && (
-
                             <span>
-
                               <MapPin
                                 size={15}
                               />
 
                               {booking.venue}
-
                             </span>
-
                           )}
 
                         </div>
 
-
-                        {/* SECURITY */}
+                        {/* PAYMENT WAITING */}
 
                         {paymentState ===
                           "verification" && (
-
                           <div className="verification-note">
 
                             <ShieldCheck
@@ -1315,18 +1521,67 @@ function BookingHistory() {
                             </span>
 
                           </div>
-
                         )}
 
-                      </div>
+                        {/* ATTENDANCE */}
 
+                        {/* {isPaymentCompleted(
+                          booking
+                        ) && (
+                          <div
+                            className={`booking-attendance-inline ${
+                              attendanceStatus ===
+                              "present"
+                                ? "present"
+                                : "not-present"
+                            }`}
+                          >
+
+                            {attendanceStatus ===
+                            "present" ? (
+                              <UserCheck
+                                size={16}
+                              />
+                            ) : (
+                              <QrCode
+                                size={16}
+                              />
+                            )}
+
+                            <div>
+
+                              <strong>
+                                {attendanceStatus ===
+                                "present"
+                                  ? "Attendance Marked — Present"
+                                  : "Attendance Not Marked"}
+                              </strong>
+
+                              <span>
+                                {attendanceStatus ===
+                                "present"
+                                  ? attendanceMarkedAt
+                                    ? `Marked on ${formatDateTime(
+                                        attendanceMarkedAt
+                                      )}`
+                                    : "You are marked present."
+                                  : attendanceCode
+                                    ? `Attendance Code: ${attendanceCode}`
+                                    : "Show your event QR at the entrance."}
+                              </span>
+
+                            </div>
+
+                          </div>
+                        )} */}
+
+                      </div>
 
                       {/* =========================================
                           RIGHT SIDE
                       ========================================= */}
 
                       <div className="booking-history-payment">
-
 
                         {/* AMOUNT */}
 
@@ -1337,15 +1592,12 @@ function BookingHistory() {
                           />
 
                           <strong>
-
                             {amount.toLocaleString(
                               "en-IN"
                             )}
-
                           </strong>
 
                         </div>
-
 
                         {/* BOOKING STATUS */}
 
@@ -1367,8 +1619,7 @@ function BookingHistory() {
 
                         </div>
 
-
-                        {/* PAYMENT BADGE */}
+                        {/* PAYMENT */}
 
                         <PaymentBadge
                           booking={
@@ -1376,10 +1627,15 @@ function BookingHistory() {
                           }
                         />
 
+                        {/* ATTENDANCE */}
 
-                        {/* =====================================
-                            ACTION
-                        ===================================== */}
+                        {/* <AttendanceBadge
+                          booking={
+                            booking
+                          }
+                        /> */}
+
+                        {/* ACTIONS */}
 
                         {isPaymentCompleted(
                           booking
@@ -1389,39 +1645,38 @@ function BookingHistory() {
                             type="button"
                             className="booking-history-view booking-pass-button"
                             onClick={() =>
-                              handleViewPass(
-                                booking
-                              )}
+                              handleViewPass(booking)
+                            }
                           >
-
-                            <Ticket
-                              size={16}
-                            />
+                            <Ticket size={16} />
 
                             <span>
                               View Event Pass
                             </span>
 
-                            <ArrowRight
-                              size={15}
-                            />
-
+                            <ArrowRight size={15} />
                           </button>
+
 
                         ) : (
 
                           <Link
                             to={`/events/booking/${booking.id}`}
                             className={
-                              getActionClass(
-                                booking
-                              )
+                              paymentState ===
+                              "rejected"
+                                ? "booking-history-view payment-rejected"
+                                : "booking-history-view"
                             }
                           >
 
-                            {getActionLabel(
-                              booking
-                            )}
+                            {paymentState ===
+                            "pending"
+                              ? "Complete Payment"
+                              : paymentState ===
+                                  "verification"
+                                ? "View Payment"
+                                : "View Details"}
 
                             <ArrowRight
                               size={15}
@@ -1434,364 +1689,21 @@ function BookingHistory() {
                       </div>
 
                     </article>
-
                   );
-
                 }
               )}
 
             </div>
-
           )}
 
       </section>
 
-
-      {/* =====================================================
-          EVENT PASS MODAL
-      ===================================================== */}
-
-      {selectedPass && (
-
-        <div
-          className="booking-pass-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="event-pass-title"
-          onClick={
-            closePass
-          }
-        >
-
-
-          <div
-            className="booking-pass-card"
-            onClick={(event) =>
-              event.stopPropagation()
-            }
-          >
-
-
-            {/* ================================================
-                PASS HEADER
-            ================================================ */}
-
-            <div className="booking-pass-header">
-
-              <div className="booking-pass-header-top">
-
-                <div>
-
-                  <span className="booking-pass-eyebrow">
-                    SNICT EVENT PASS
-                  </span>
-
-                  <h2
-                    id="event-pass-title"
-                  >
-
-                    {selectedPass.title ||
-                      selectedPass.event_title ||
-                      "SNICT Event"}
-
-                  </h2>
-
-                </div>
-
-
-                <button
-                  type="button"
-                  className="booking-pass-close"
-                  onClick={
-                    closePass
-                  }
-                  aria-label="Close event pass"
-                >
-
-                  <X
-                    size={20}
-                  />
-
-                </button>
-
-              </div>
-
-            </div>
-
-
-            {/* ================================================
-                PASS BODY
-            ================================================ */}
-
-            <div className="booking-pass-body">
-
-
-              {/* USER */}
-
-              <div className="booking-pass-user">
-
-
-                {getProfileImage() ? (
-
-                  <img
-                    src={
-                      getProfileImage()
-                    }
-                    alt={
-                      user?.fullName ||
-                      "Member"
-                    }
-                    className="booking-pass-user-image"
-                  />
-
-                ) : (
-
-                  <div className="booking-pass-user-placeholder">
-
-                    <UserCircle
-                      size={42}
-                    />
-
-                  </div>
-
-                )}
-
-
-                <div>
-
-                  <span className="booking-pass-field-label">
-                    MEMBER
-                  </span>
-
-                  <strong className="booking-pass-user-name">
-
-                    {user?.fullName ||
-                      selectedPass.full_name ||
-                      selectedPass.fullName ||
-                      "SNICT Member"}
-
-                  </strong>
-
-
-                  {user?.username && (
-
-                    <span className="booking-pass-username">
-
-                      @{user.username}
-
-                    </span>
-
-                  )}
-
-                </div>
-
-              </div>
-
-
-              {/* EVENT INFORMATION */}
-
-              <div className="booking-pass-grid">
-
-
-                {/* EVENT ID */}
-
-                <div className="booking-pass-field">
-
-                  <span>
-                    EVENT ID
-                  </span>
-
-                  <strong>
-
-                    {selectedPass.event_id ||
-                      selectedPass.eventId ||
-                      "-"}
-
-                  </strong>
-
-                </div>
-
-
-                {/* BOOKING ID */}
-
-                <div className="booking-pass-field">
-
-                  <span>
-                    BOOKING ID
-                  </span>
-
-                  <strong>
-
-                    {selectedPass.booking_code ||
-                      `#${selectedPass.id}`}
-
-                  </strong>
-
-                </div>
-
-
-                {/* DATE */}
-
-                <div className="booking-pass-field">
-
-                  <span>
-                    DATE
-                  </span>
-
-                  <strong>
-
-                    {formatDate(
-                      selectedPass.event_date
-                    )}
-
-                  </strong>
-
-                </div>
-
-
-                {/* TIME */}
-
-                <div className="booking-pass-field">
-
-                  <span>
-                    TIME
-                  </span>
-
-                  <strong>
-
-                    {formatTime(
-                      selectedPass.start_time
-                    )}
-
-                    {selectedPass.end_time &&
-                      ` - ${formatTime(
-                        selectedPass.end_time
-                      )}`}
-
-                  </strong>
-
-                </div>
-
-
-                {/* AMOUNT */}
-
-                <div className="booking-pass-field">
-
-                  <span>
-                    AMOUNT PAID
-                  </span>
-
-                  <strong>
-
-                    ₹
-                    {Number(
-                      selectedPass.amount ||
-                        0
-                    ).toLocaleString(
-                      "en-IN"
-                    )}
-
-                  </strong>
-
-                </div>
-
-
-                {/* VENUE */}
-
-                <div className="booking-pass-field">
-
-                  <span>
-                    VENUE
-                  </span>
-
-                  <strong>
-
-                    {selectedPass.venue ||
-                      "SNICT Event Venue"}
-
-                  </strong>
-
-                </div>
-
-              </div>
-
-
-              {/* VALIDITY */}
-
-              <div className="booking-pass-validity">
-
-                <CheckCircle2
-                  size={20}
-                />
-
-                <div>
-
-                  <strong>
-                    PAYMENT VERIFIED
-                  </strong>
-
-                  <span>
-
-                    {getPassValidity(
-                      selectedPass
-                    )}
-
-                  </span>
-
-                </div>
-
-              </div>
-
-
-              {/* PASS FOOTER */}
-
-              <div className="booking-pass-footer">
-
-
-                <div>
-
-                  <span className="booking-pass-field-label">
-                    PASS STATUS
-                  </span>
-
-                  <strong className="booking-pass-valid">
-                    VALID
-                  </strong>
-
-                </div>
-
-
-                <button
-                  type="button"
-                  className="booking-pass-print"
-                  onClick={() =>
-                    window.print()
-                  }
-                >
-
-                  <Download
-                    size={15}
-                  />
-
-                  Print / Save Pass
-
-                </button>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      )}
-
     </main>
-
   );
-
 }
 
+// =========================================================
+// EXPORT
+// =========================================================
 
 export default BookingHistory;

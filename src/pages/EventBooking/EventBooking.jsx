@@ -23,12 +23,25 @@ import api from "../../services/api";
 
 import "./EventBooking.css";
 
+// =========================================================
+// QR CODE
+// =========================================================
+//
+// Put your QR image here:
+//
+// src/assets/qr.jpeg
+//
+// =========================================================
+
+import qrCodeImage from "../../assets/qr.jpeg";
+
 
 // =========================================================
 // EVENT BOOKING PAGE
 // =========================================================
 
 function EventBooking() {
+
   const { id } = useParams();
 
   const navigate = useNavigate();
@@ -38,7 +51,8 @@ function EventBooking() {
   // STATE
   // =========================================================
 
-  const [booking, setBooking] = useState(null);
+  const [booking, setBooking] =
+    useState(null);
 
   const [transactionId, setTransactionId] =
     useState("");
@@ -60,17 +74,24 @@ function EventBooking() {
 
 
   // =========================================================
-  // LOAD BOOKING ON PAGE LOAD
+  // LOAD BOOKING
   // =========================================================
 
   useEffect(() => {
+
     if (!id) {
-      setError("Invalid booking.");
+
+      setError(
+        "Invalid booking."
+      );
+
       setLoading(false);
+
       return;
     }
 
     loadBooking();
+
   }, [id]);
 
 
@@ -80,18 +101,37 @@ function EventBooking() {
   // =========================================================
 
   const loadBooking = async () => {
+
     try {
+
       setLoading(true);
+
       setError("");
 
-      const response = await api.get(
-        `/bookings/${id}`
+
+      console.log(
+        "Loading booking:",
+        id
       );
+
+
+      const response =
+        await api.get(
+          `/bookings/${id}`
+        );
+
+
+      console.log(
+        "Booking response:",
+        response.data
+      );
+
 
       if (
         response.data?.success &&
         response.data?.booking
       ) {
+
         setBooking(
           response.data.booking
         );
@@ -99,64 +139,81 @@ function EventBooking() {
         return;
       }
 
+
       setError(
         response.data?.message ||
-          "Booking not found."
+        "Booking not found."
       );
 
     } catch (error) {
+
       console.error(
         "Booking loading error:",
         error
       );
 
 
-      // =====================================================
-      // LOGIN REQUIRED
-      // =====================================================
+      console.error(
+        "Booking response:",
+        error.response?.data
+      );
+
+
+      console.error(
+        "Booking status:",
+        error.response?.status
+      );
+
+
+      console.error(
+        "Booking URL:",
+        error.config?.url
+      );
+
 
       if (
         error.response?.status === 401
       ) {
+
         navigate("/login", {
+
           state: {
+
             from:
               `/events/booking/${id}`,
+
           },
+
         });
 
         return;
       }
 
 
-      // =====================================================
-      // NOT FOUND
-      // =====================================================
-
       if (
         error.response?.status === 404
       ) {
+
         setError(
           error.response?.data?.message ||
-            "Booking not found."
+          "Booking not found."
         );
 
         return;
       }
 
 
-      // =====================================================
-      // OTHER ERROR
-      // =====================================================
-
       setError(
         error.response?.data?.message ||
-          "Unable to load booking."
+        "Unable to load booking."
       );
 
     } finally {
+
       setLoading(false);
+
     }
+
   };
 
 
@@ -165,19 +222,26 @@ function EventBooking() {
   // =========================================================
 
   const formatDate = (date) => {
+
     if (!date) {
       return "-";
     }
 
-    const value = date
-      .toString()
-      .slice(0, 10);
 
-    const parts = value.split("-");
+    const value =
+      date
+        .toString()
+        .slice(0, 10);
+
+
+    const parts =
+      value.split("-");
+
 
     if (parts.length !== 3) {
       return value;
     }
+
 
     const [
       year,
@@ -185,11 +249,14 @@ function EventBooking() {
       day,
     ] = parts;
 
-    const dateObject = new Date(
-      Number(year),
-      Number(month) - 1,
-      Number(day)
-    );
+
+    const dateObject =
+      new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day)
+      );
+
 
     return dateObject.toLocaleDateString(
       "en-IN",
@@ -200,6 +267,7 @@ function EventBooking() {
         year: "numeric",
       }
     );
+
   };
 
 
@@ -208,36 +276,51 @@ function EventBooking() {
   // =========================================================
 
   const formatTime = (time) => {
+
     if (!time) {
       return "-";
     }
 
-    const value = time
-      .toString()
-      .slice(0, 5);
 
-    const parts = value.split(":");
+    const value =
+      time
+        .toString()
+        .slice(0, 5);
+
+
+    const parts =
+      value.split(":");
+
 
     if (parts.length < 2) {
       return value;
     }
 
-    let hour = Number(parts[0]);
 
-    const minute = parts[1];
+    let hour =
+      Number(parts[0]);
+
+    const minute =
+      parts[1];
+
 
     if (Number.isNaN(hour)) {
       return value;
     }
+
 
     const suffix =
       hour >= 12
         ? "PM"
         : "AM";
 
-    hour = hour % 12 || 12;
+
+    hour =
+      hour % 12 || 12;
+
 
     return `${hour}:${minute} ${suffix}`;
+
   };
 
 
@@ -246,12 +329,15 @@ function EventBooking() {
   // =========================================================
 
   const copyUpiId = async () => {
+
     const upiId =
       booking?.upi_id ||
       booking?.payment_upi_id ||
       "";
 
+
     if (!upiId) {
+
       setError(
         "UPI ID is not available."
       );
@@ -259,27 +345,37 @@ function EventBooking() {
       return;
     }
 
+
     try {
+
       await navigator.clipboard.writeText(
         upiId
       );
 
+
       setCopied(true);
 
+
       setTimeout(() => {
+
         setCopied(false);
+
       }, 2000);
 
     } catch (error) {
+
       console.error(
         "Copy UPI error:",
         error
       );
 
+
       setError(
         "Unable to copy UPI ID."
       );
+
     }
+
   };
 
 
@@ -291,11 +387,14 @@ function EventBooking() {
   const handlePayment = async (
     event
   ) => {
+
     event.preventDefault();
+
 
     if (submitting) {
       return;
     }
+
 
     setError("");
 
@@ -305,6 +404,7 @@ function EventBooking() {
     // =====================================================
 
     if (!booking) {
+
       setError(
         "Booking information is unavailable."
       );
@@ -314,18 +414,91 @@ function EventBooking() {
 
 
     // =====================================================
-    // CHECK PAYMENT STATUS
+    // BOOKING ID
     // =====================================================
 
-    const paymentStatus =
-      booking.payment_status;
+    const bookingId =
+      booking?.id ||
+      booking?.booking_id ||
+      id;
+
+
+    if (!bookingId) {
+
+      setError(
+        "Invalid booking ID."
+      );
+
+      return;
+    }
+
+
+    // =====================================================
+    // BOOKING STATUS
+    // =====================================================
+
+    const bookingStatus =
+      booking?.booking_status;
 
 
     if (
-      paymentStatus === "submitted" ||
-      paymentStatus === "verified" ||
-      paymentStatus === "paid"
+      bookingStatus &&
+      ![
+        "payment_pending",
+      ].includes(
+        bookingStatus
+      )
     ) {
+
+      if (
+        [
+          "confirmed",
+          "completed",
+        ].includes(
+          bookingStatus
+        )
+      ) {
+
+        setError(
+          "This booking is already confirmed. Payment submission is not required."
+        );
+
+        return;
+      }
+
+
+      if (
+        bookingStatus ===
+        "rejected"
+      ) {
+
+        setError(
+          "This booking has been rejected. Please contact SNICT administration."
+        );
+
+        return;
+      }
+
+    }
+
+
+    // =====================================================
+    // PAYMENT STATUS
+    // =====================================================
+
+    const paymentStatus =
+      booking?.payment_status;
+
+
+    if (
+      paymentStatus ===
+        "submitted" ||
+      paymentStatus ===
+        "verified" ||
+      paymentStatus ===
+        "paid"
+    ) {
+
       setError(
         "Payment has already been submitted for this booking."
       );
@@ -341,7 +514,9 @@ function EventBooking() {
     const utr =
       transactionId.trim();
 
+
     if (!utr) {
+
       setError(
         "Please enter your UPI Transaction ID / UTR."
       );
@@ -349,7 +524,9 @@ function EventBooking() {
       return;
     }
 
+
     if (utr.length < 6) {
+
       setError(
         "Please enter a valid UPI Transaction ID / UTR."
       );
@@ -359,7 +536,23 @@ function EventBooking() {
 
 
     try {
+
       setSubmitting(true);
+
+
+      // ===================================================
+      // DEBUG
+      // ===================================================
+
+      console.log(
+        "Submitting payment:",
+        {
+          bookingId,
+          transactionId: utr,
+          endpoint:
+            `/payments/${bookingId}`,
+        }
+      );
 
 
       // ===================================================
@@ -368,38 +561,47 @@ function EventBooking() {
 
       const response =
         await api.post(
-          `/payments/${id}`,
+          `/payments/${bookingId}`,
           {
             transactionId: utr,
           }
         );
 
 
+      console.log(
+        "Payment submission response:",
+        response.data
+      );
+
+
+      // ===================================================
+      // SUCCESS
+      // ===================================================
+
       if (
         response.data?.success
       ) {
-        setSuccess(true);
 
         setBooking(
           (previous) => ({
+
             ...previous,
 
             payment_status:
               "submitted",
 
-            /*
-             * IMPORTANT:
-             * Your backend booking status
-             * is payment_pending, not pending.
-             */
-
             booking_status:
+              previous?.booking_status ||
               "payment_pending",
 
             transaction_id:
               utr,
+
           })
         );
+
+
+        setSuccess(true);
 
         return;
       }
@@ -407,13 +609,32 @@ function EventBooking() {
 
       setError(
         response.data?.message ||
-          "Unable to submit payment."
+        "Unable to submit payment."
       );
 
     } catch (error) {
+
       console.error(
         "Payment submission error:",
         error
+      );
+
+
+      console.error(
+        "Payment response data:",
+        error.response?.data
+      );
+
+
+      console.error(
+        "Payment response status:",
+        error.response?.status
+      );
+
+
+      console.error(
+        "Payment request URL:",
+        error.config?.url
       );
 
 
@@ -424,11 +645,16 @@ function EventBooking() {
       if (
         error.response?.status === 401
       ) {
+
         navigate("/login", {
+
           state: {
+
             from:
-              `/events/booking/${id}`,
+              `/events/booking/${bookingId}`,
+
           },
+
         });
 
         return;
@@ -436,15 +662,16 @@ function EventBooking() {
 
 
       // ===================================================
-      // BOOKING NOT FOUND
+      // NOT FOUND
       // ===================================================
 
       if (
         error.response?.status === 404
       ) {
+
         setError(
           error.response?.data?.message ||
-            "Booking or payment record not found."
+          "Booking or payment record not found."
         );
 
         return;
@@ -458,10 +685,12 @@ function EventBooking() {
       if (
         error.response?.status === 409
       ) {
+
         setError(
           error.response?.data?.message ||
-            "This payment has already been submitted."
+          "This payment has already been submitted."
         );
+
 
         await loadBooking();
 
@@ -476,10 +705,12 @@ function EventBooking() {
       if (
         error.response?.status === 400
       ) {
+
         setError(
           error.response?.data?.message ||
-            "Payment cannot be submitted."
+          "Payment cannot be submitted."
         );
+
 
         await loadBooking();
 
@@ -488,17 +719,70 @@ function EventBooking() {
 
 
       // ===================================================
+      // FORBIDDEN
+      // ===================================================
+
+      if (
+        error.response?.status === 403
+      ) {
+
+        setError(
+          error.response?.data?.message ||
+          "You are not allowed to submit payment for this booking."
+        );
+
+        return;
+      }
+
+
+      // ===================================================
       // SERVER ERROR
-      // =====================================================
+      // ===================================================
+
+      if (
+        error.response?.status >= 500
+      ) {
+
+        setError(
+          error.response?.data?.message ||
+          "Server error while submitting payment. Please try again."
+        );
+
+        return;
+      }
+
+
+      // ===================================================
+      // NETWORK ERROR
+      // ===================================================
+
+      if (
+        !error.response
+      ) {
+
+        setError(
+          "Unable to connect to the server. Please check your internet connection and try again."
+        );
+
+        return;
+      }
+
+
+      // ===================================================
+      // FALLBACK
+      // ===================================================
 
       setError(
         error.response?.data?.message ||
-          "Unable to submit payment. Please try again."
+        "Unable to submit payment. Please try again."
       );
 
     } finally {
+
       setSubmitting(false);
+
     }
+
   };
 
 
@@ -507,7 +791,9 @@ function EventBooking() {
   // =========================================================
 
   if (loading) {
+
     return (
+
       <main className="event-booking-page">
 
         <div className="booking-loading">
@@ -521,7 +807,9 @@ function EventBooking() {
         </div>
 
       </main>
+
     );
+
   }
 
 
@@ -530,7 +818,9 @@ function EventBooking() {
   // =========================================================
 
   if (success) {
+
     return (
+
       <main className="event-booking-page">
 
         <div className="booking-success">
@@ -545,16 +835,21 @@ function EventBooking() {
 
 
           <span className="booking-success-label">
+
             PAYMENT SUBMITTED
+
           </span>
 
 
           <h1>
+
             Booking Under Verification
+
           </h1>
 
 
           <p>
+
             Your payment details have
             been submitted successfully.
 
@@ -564,6 +859,7 @@ function EventBooking() {
             team will verify your
             payment and update your
             booking status.
+
           </p>
 
 
@@ -573,8 +869,14 @@ function EventBooking() {
               BOOKING ID
             </span>
 
+
             <strong>
-              #{booking?.id}
+
+              #
+              {booking?.id ||
+                booking?.booking_id ||
+                id}
+
             </strong>
 
           </div>
@@ -602,7 +904,9 @@ function EventBooking() {
         </div>
 
       </main>
+
     );
+
   }
 
 
@@ -614,7 +918,9 @@ function EventBooking() {
     error &&
     !booking
   ) {
+
     return (
+
       <main className="event-booking-page">
 
         <div className="booking-error-page">
@@ -623,9 +929,11 @@ function EventBooking() {
             size={42}
           />
 
+
           <h1>
             Booking Unavailable
           </h1>
+
 
           <p>
             {error}
@@ -642,7 +950,9 @@ function EventBooking() {
         </div>
 
       </main>
+
     );
+
   }
 
 
@@ -650,11 +960,12 @@ function EventBooking() {
   // BOOKING DATA
   // =========================================================
 
-  const amount = Number(
-    booking?.amount ||
+  const amount =
+    Number(
+      booking?.amount ||
       booking?.price ||
       0
-  );
+    );
 
 
   // =========================================================
@@ -664,17 +975,6 @@ function EventBooking() {
   const upiId =
     booking?.upi_id ||
     booking?.payment_upi_id ||
-    "";
-
-
-  // =========================================================
-  // QR CODE
-  // =========================================================
-
-  const qrCode =
-    booking?.upi_qr_url ||
-    booking?.qr_code_url ||
-    booking?.payment_qr_url ||
     "";
 
 
@@ -715,6 +1015,7 @@ function EventBooking() {
   // =========================================================
 
   return (
+
     <main className="event-booking-page">
 
       <div className="booking-container">
@@ -803,8 +1104,11 @@ function EventBooking() {
 
 
             <h2>
+
               {booking?.title ||
+                booking?.event_title ||
                 "SNICT Event"}
+
             </h2>
 
 
@@ -848,9 +1152,11 @@ function EventBooking() {
                   />
 
                   <span>
+
                     {formatDate(
                       booking.event_date
                     )}
+
                   </span>
 
                 </div>
@@ -943,6 +1249,7 @@ function EventBooking() {
                 Booking Status
               </span>
 
+
               <strong>
                 {bookingStatus}
               </strong>
@@ -959,6 +1266,7 @@ function EventBooking() {
               <span>
                 Payment Status
               </span>
+
 
               <strong>
                 {paymentStatus}
@@ -997,6 +1305,7 @@ function EventBooking() {
                   UPI PAYMENT
                 </span>
 
+
                 <h2>
                   Pay Registration Fee
                 </h2>
@@ -1007,38 +1316,20 @@ function EventBooking() {
 
 
             {/* =================================================
-                QR CODE
+                YOUR QR CODE
             ================================================= */}
 
             <div className="upi-box">
 
-              {qrCode ? (
+              <div className="upi-qr-wrapper">
 
                 <img
-                  src={qrCode}
-                  alt="SNICT UPI QR Code"
+                  src={qrCodeImage}
+                  alt="SNICT UPI Payment QR Code"
                   className="upi-qr-image"
                 />
 
-              ) : (
-
-                <div className="upi-placeholder">
-
-                  <Smartphone
-                    size={36}
-                  />
-
-                  <span>
-                    UPI QR
-                  </span>
-
-                  <small>
-                    QR code unavailable
-                  </small>
-
-                </div>
-
-              )}
+              </div>
 
 
               <strong>
@@ -1047,16 +1338,20 @@ function EventBooking() {
 
 
               <span>
-                Pay ₹
+
+                Scan & Pay ₹
                 {amount.toLocaleString(
                   "en-IN"
                 )}
+
               </span>
 
 
               <small>
+
                 Google Pay • PhonePe •
                 Paytm • BHIM
+
               </small>
 
             </div>
@@ -1076,6 +1371,7 @@ function EventBooking() {
                     UPI ID
                   </span>
 
+
                   <strong>
                     {upiId}
                   </strong>
@@ -1093,6 +1389,7 @@ function EventBooking() {
                   <Copy
                     size={15}
                   />
+
 
                   {copied
                     ? "Copied"
@@ -1119,27 +1416,33 @@ function EventBooking() {
               <ol>
 
                 <li>
+                  Scan the QR code using
+                  your UPI app.
+                </li>
+
+
+                <li>
                   Pay the exact
                   registration amount.
                 </li>
 
+
                 <li>
-                  Complete payment
-                  using any UPI app.
+                  Complete the payment
+                  using Google Pay,
+                  PhonePe, Paytm or BHIM.
                 </li>
+
 
                 <li>
                   Copy the UPI
                   Transaction ID / UTR.
                 </li>
 
-                <li>
-                  Enter the UTR below.
-                </li>
 
                 <li>
-                  Submit it for
-                  verification.
+                  Enter the UTR below
+                  and submit it.
                 </li>
 
               </ol>
@@ -1160,11 +1463,13 @@ function EventBooking() {
                 />
 
                 <span>
+
                   Your previous payment
                   was rejected. Please
                   contact SNICT administration
                   before submitting another
                   payment.
+
                 </span>
 
               </div>
@@ -1181,11 +1486,13 @@ function EventBooking() {
                   size={20}
                 />
 
+
                 <div>
 
                   <strong>
                     Payment Submitted
                   </strong>
+
 
                   <span>
                     Your payment is
@@ -1212,8 +1519,10 @@ function EventBooking() {
                 <label
                   htmlFor="transactionId"
                 >
+
                   UPI Transaction ID /
                   UTR
+
                 </label>
 
 
@@ -1270,18 +1579,24 @@ function EventBooking() {
             size={16}
           />
 
+
           <span>
+
             Your payment information is
             submitted securely to SNICT
             administration for verification.
+
           </span>
 
         </div>
 
+
       </div>
 
     </main>
+
   );
+
 }
 
 
