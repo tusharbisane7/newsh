@@ -169,6 +169,7 @@ function EventManagement() {
   const [youtubeUrl, setYoutubeUrl] = useState("");
   const [youtubeTitle, setYoutubeTitle] = useState("");
   const [youtubeDescription, setYoutubeDescription] = useState("");
+  const [documentTitle, setDocumentTitle] = useState("");
 
 
   // =======================================================
@@ -1254,6 +1255,7 @@ function EventManagement() {
     setYoutubeUrl("");
     setYoutubeTitle("");
     setYoutubeDescription("");
+    setDocumentTitle("");
 
     setError("");
 
@@ -1278,6 +1280,7 @@ function EventManagement() {
     setYoutubeUrl("");
     setYoutubeTitle("");
     setYoutubeDescription("");
+    setDocumentTitle("");
 
     setMediaEvent(null);
 
@@ -1863,6 +1866,31 @@ function EventManagement() {
         );
 
 
+        // Documents require an admin-defined name.
+        if (
+          mediaType === MEDIA_TYPES.DOCUMENT
+        ) {
+          const title = documentTitle.trim();
+
+          if (!title) {
+            setError("Please enter a document name.");
+            setMediaUploading(false);
+            return;
+          }
+
+          if (title.length > 150) {
+            setError("Document name cannot exceed 150 characters.");
+            setMediaUploading(false);
+            return;
+          }
+
+          payload.append(
+            "title",
+            title
+          );
+        }
+
+
         // Backend expects "files"
 
         selectedMediaFiles.forEach(
@@ -1908,6 +1936,7 @@ function EventManagement() {
 
 
         clearSelectedMedia();
+        setDocumentTitle("");
 
 
         await loadEventMedia(
@@ -2460,6 +2489,8 @@ function EventManagement() {
     setMediaType(
       type
     );
+
+    setDocumentTitle("");
 
     setError("");
 
@@ -3575,6 +3606,23 @@ function EventManagement() {
               </div>
             ) : (
               <>
+                {mediaType === MEDIA_TYPES.DOCUMENT && (
+                  <div className="form-field full event-document-title-field">
+                    <label>Document Name *</label>
+                    <input
+                      type="text"
+                      value={documentTitle}
+                      onChange={(event) => setDocumentTitle(event.target.value)}
+                      placeholder="Enter document name"
+                      maxLength={150}
+                      disabled={mediaUploading}
+                    />
+                    <small>
+                      This name will be displayed to users in the event Documents section.
+                    </small>
+                  </div>
+                )}
+
                 <div className="event-media-upload-box" onClick={() => { if (!mediaUploading) mediaInputRef.current?.click(); }}>
                   <input ref={mediaInputRef} type="file" multiple hidden accept={getMediaAccept()} onChange={handleMediaFilesChange} />
                   <div className="event-media-upload-icon">{mediaType === MEDIA_TYPES.IMAGE ? <ImageIcon size={25} /> : <FileText size={25} />}</div>
@@ -3592,7 +3640,7 @@ function EventManagement() {
                         <button type="button" className="event-selected-media-remove" onClick={() => removeSelectedMediaFile(index)} disabled={mediaUploading}><X size={15} /></button>
                       </div>
                     ))}</div>
-                    <div className="event-media-upload-actions"><button type="button" className="event-media-upload-btn" onClick={uploadEventMediaFiles} disabled={mediaUploading}>{mediaUploading ? <><RefreshCw size={15} className="admin-event-spin" /> Uploading...</> : <><Upload size={15} /> Upload {selectedMediaFiles.length} File{selectedMediaFiles.length !== 1 ? "s" : ""}</>}</button></div>
+                    <div className="event-media-upload-actions"><button type="button" className="event-media-upload-btn" onClick={uploadEventMediaFiles} disabled={mediaUploading || (mediaType === MEDIA_TYPES.DOCUMENT && !documentTitle.trim())}>{mediaUploading ? <><RefreshCw size={15} className="admin-event-spin" /> Uploading...</> : <><Upload size={15} /> Upload {selectedMediaFiles.length} File{selectedMediaFiles.length !== 1 ? "s" : ""}</>}</button></div>
                   </div>
                 )}
               </>

@@ -247,9 +247,14 @@ function Footer() {
 
             <div className="snict-footer-contact-item snict-footer-address-item">
 
+              {/* MAP ICON */}
+
               <div className="snict-footer-contact-icon">
                 <MapPin size={18} />
               </div>
+
+
+              {/* ADDRESS */}
 
               <address className="snict-footer-address">
 
@@ -266,10 +271,7 @@ function Footer() {
                 </span>
 
                 <span>
-                  1-1/Pelleru, Chrjerla
-                </span>
-
-                <span>
+                  1-1/Pelleru, Chrjerla,
                   SPSR Nellore
                 </span>
 
@@ -305,7 +307,9 @@ function Footer() {
 
         <p className="snict-footer-powered-by">
 
-          Powered by{" "}
+          <span>
+            Powered by
+          </span>
 
           <a
             href="http://www.utfindia.in/"

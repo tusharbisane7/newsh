@@ -181,7 +181,7 @@ function Signup() {
     }
 
     if (name === "bio") {
-      updatedValue = value.slice(0, 300);
+      updatedValue = value.slice(0, 500);
     }
 
     setForm((previous) => ({
@@ -454,8 +454,8 @@ function Signup() {
       return "Designation must not exceed 150 characters.";
     }
 
-    if (bio.length > 300) {
-      return "Bio must not exceed 300 characters.";
+    if (bio.length > 500) {
+      return "Bio must not exceed 500 characters.";
     }
 
     if (!/^\d{12}$/.test(form.aadhaarNumber)) {
@@ -1258,13 +1258,13 @@ function Signup() {
                   onChange={handleChange}
                   placeholder="Tell the SNICT community about your professional background, experience, interests and areas of expertise..."
                   rows="6"
-                  maxLength={300}
+                  maxLength={500}
                 />
 
                 <div className="bio-counter">
 
                   <span>
-                    Maximum 300 characters
+                    Maximum 500 characters
                   </span>
 
                   <span
@@ -1274,7 +1274,7 @@ function Signup() {
                         : ""
                     }
                   >
-                    {bioCharacterCount} / 300 characters
+                    {bioCharacterCount} / 500 characters
                   </span>
 
                 </div>

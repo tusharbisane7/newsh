@@ -1,19 +1,28 @@
 /* =========================================================
    SNICT FOOTER
-   LIGHT MEDICAL / TEAL THEME
-========================================================= */
+   PREMIUM LIGHT MEDICAL / TEAL THEME
+   ========================================================= */
 
 .snict-footer {
   position: relative;
-
   width: 100%;
 
   background:
+    radial-gradient(
+      circle at 82% 12%,
+      rgba(83, 201, 213, 0.13),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 8% 88%,
+      rgba(8, 127, 140, 0.08),
+      transparent 25%
+    ),
     linear-gradient(
       135deg,
-      #f8fcfd 0%,
+      #f9fdfe 0%,
       #f3fafb 48%,
-      #eef8f9 100%
+      #edf8fa 100%
     );
 
   color: #506b72;
@@ -23,18 +32,39 @@
   overflow: hidden;
 
   isolation: isolate;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  animation:
+    snictFooterReveal
+    0.8s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
 }
 
 
 /* =========================================================
-   SUBTLE BACKGROUND EFFECT
-========================================================= */
+   BACKGROUND EFFECTS
+   ========================================================= */
 
-.snict-footer::before {
+.snict-footer::before,
+.snict-footer::after {
   content: "";
 
   position: absolute;
 
+  pointer-events: none;
+
+  z-index: -1;
+
+  filter: blur(2px);
+
+  will-change: transform;
+}
+
+
+.snict-footer::before {
   width: 420px;
   height: 420px;
 
@@ -44,21 +74,19 @@
   background:
     radial-gradient(
       circle,
-      rgba(82, 201, 213, 0.10),
+      rgba(82, 201, 213, 0.1),
       transparent 70%
     );
 
-  pointer-events: none;
-
-  z-index: -1;
+  animation:
+    snictFooterOrbRight
+    11s
+    ease-in-out
+    infinite;
 }
 
 
 .snict-footer::after {
-  content: "";
-
-  position: absolute;
-
   width: 320px;
   height: 320px;
 
@@ -72,21 +100,26 @@
       transparent 70%
     );
 
-  pointer-events: none;
-
-  z-index: -1;
+  animation:
+    snictFooterOrbLeft
+    14s
+    ease-in-out
+    infinite;
 }
 
 
 /* =========================================================
-   MAIN GRID
-========================================================= */
+   MAIN FOOTER GRID
+   ========================================================= */
 
 .snict-footer-grid {
-  width: min(
-    1800px,
-    calc(100% - 100px)
-  );
+  position: relative;
+
+  width:
+    min(
+      1800px,
+      calc(100% - 100px)
+    );
 
   margin: 0 auto;
 
@@ -99,7 +132,6 @@
   grid-template-columns:
     2fr
     1fr
-    1fr
     1.25fr;
 
   gap: 70px;
@@ -107,28 +139,65 @@
 
 
 /* =========================================================
+   SUBTLE TOP LINE
+   ========================================================= */
+
+.snict-footer-grid::before {
+  content: "";
+
+  position: absolute;
+
+  inset:
+    18px
+    0
+    auto;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(8, 127, 140, 0.08),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
    BRAND
-========================================================= */
+   ========================================================= */
 
 .snict-footer-brand {
   min-width: 0;
+
+  animation:
+    snictFooterBrandIn
+    0.7s
+    0.08s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
 }
 
 
 /* =========================================================
    LOGO LINK
-========================================================= */
+   ========================================================= */
 
 .snict-footer-logo {
+  position: relative;
+
   display: inline-flex;
 
   align-items: center;
 
   gap: 18px;
 
-  text-decoration: none;
-
   color: inherit;
+
+  text-decoration: none;
 
   transition:
     transform 0.3s ease;
@@ -136,15 +205,18 @@
 
 
 .snict-footer-logo:hover {
-  transform: translateY(-2px);
+  transform:
+    translateY(-2px);
 }
 
 
 /* =========================================================
    LOGO MARK
-========================================================= */
+   ========================================================= */
 
 .snict-footer-logo-mark {
+  position: relative;
+
   width: 90px;
   height: 90px;
 
@@ -168,10 +240,15 @@
   border-radius: 18px;
 
   box-shadow:
-    0 12px 30px
-    rgba(17, 77, 86, 0.08);
+    0 15px 38px
+    rgba(17, 77, 86, 0.09),
+    inset
+    0 1px 0
+    rgba(255, 255, 255, 0.9);
 
   overflow: hidden;
+
+  will-change: transform;
 
   transition:
     transform 0.3s ease,
@@ -179,34 +256,125 @@
 }
 
 
+.snict-footer-logo-mark::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -2px;
+
+  border-radius: inherit;
+
+  padding: 1px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 127, 140, 0.28),
+      transparent 42%,
+      rgba(83, 201, 213, 0.28)
+    );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0)
+    content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+
+  mask-composite: exclude;
+
+  opacity: 0.65;
+
+  pointer-events: none;
+}
+
+
+.snict-footer-logo-mark::after {
+  content: "";
+
+  position: absolute;
+
+  top: -30%;
+  left: -80%;
+
+  width: 45%;
+  height: 170%;
+
+  transform:
+    rotate(22deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.75),
+      transparent
+    );
+
+  pointer-events: none;
+
+  animation:
+    snictLogoShine
+    5.5s
+    1s
+    ease-in-out
+    infinite;
+}
+
+
 .snict-footer-logo:hover
 .snict-footer-logo-mark {
   transform:
-    scale(1.04);
+    translateY(-5px)
+    rotate(-1deg)
+    scale(1.045);
 
   box-shadow:
-    0 16px 34px
-    rgba(17, 77, 86, 0.13);
+    0 22px 45px
+    rgba(17, 77, 86, 0.14),
+    0 0 0 5px
+    rgba(8, 127, 140, 0.045);
 }
 
 
 /* =========================================================
    LOGO IMAGE
-========================================================= */
+   ========================================================= */
 
 .snict-footer-logo-image {
+  position: relative;
+
+  z-index: 1;
+
   width: 78px;
   height: 78px;
 
   object-fit: contain;
 
   display: block;
+
+  transition:
+    transform 0.4s
+    cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    );
+}
+
+
+.snict-footer-logo:hover
+.snict-footer-logo-image {
+  transform:
+    scale(1.06);
 }
 
 
 /* =========================================================
    BRAND CONTENT
-========================================================= */
+   ========================================================= */
 
 .snict-footer-brand-content {
   display: flex;
@@ -218,15 +386,13 @@
 
 
 /* =========================================================
-   SNICT NAME
-========================================================= */
+   SNICT BRAND NAME
+   ========================================================= */
 
 .snict-footer-brand-name {
   display: block !important;
 
   margin-bottom: 7px;
-
-  color: #16383e !important;
 
   font-size: 34px !important;
 
@@ -234,19 +400,41 @@
 
   line-height: 1;
 
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
 
   white-space: nowrap;
 
   visibility: visible !important;
 
   opacity: 1 !important;
+
+  background:
+    linear-gradient(
+      90deg,
+      #16383e,
+      #087f8c,
+      #16383e
+    );
+
+  background-size: 220% auto;
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent !important;
+
+  animation:
+    snictBrandGradient
+    6s
+    ease-in-out
+    infinite;
 }
 
 
 /* =========================================================
    BRAND DESCRIPTION
-========================================================= */
+   ========================================================= */
 
 .snict-footer-brand-description {
   display: block;
@@ -262,12 +450,19 @@
   letter-spacing: 0.015em;
 
   text-transform: uppercase;
+
+  animation:
+    snictTextFadeUp
+    0.65s
+    0.2s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
 }
 
 
 /* =========================================================
    BRAND DESCRIPTION TEXT
-========================================================= */
+   ========================================================= */
 
 .snict-footer-description {
   max-width: 560px;
@@ -284,12 +479,19 @@
   line-height: 1.9;
 
   letter-spacing: 0.005em;
+
+  animation:
+    snictTextFadeUp
+    0.7s
+    0.28s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
 }
 
 
 /* =========================================================
    SOCIAL
-========================================================= */
+   ========================================================= */
 
 .snict-footer-social {
   display: flex;
@@ -299,14 +501,23 @@
   gap: 13px;
 
   margin-top: 27px;
+
+  animation:
+    snictTextFadeUp
+    0.7s
+    0.36s
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
 }
 
 
 /* =========================================================
    SOCIAL BUTTON
-========================================================= */
+   ========================================================= */
 
 .snict-social-link {
+  position: relative;
+
   width: 47px;
   height: 47px;
 
@@ -327,9 +538,15 @@
 
   text-decoration: none;
 
+  overflow: hidden;
+
+  isolation: isolate;
+
   box-shadow:
     0 7px 18px
     rgba(25, 77, 84, 0.06);
+
+  will-change: transform;
 
   transition:
     color 0.25s ease,
@@ -337,6 +554,76 @@
     border-color 0.25s ease,
     transform 0.25s ease,
     box-shadow 0.25s ease;
+}
+
+
+.snict-social-link::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 127, 140, 0.12),
+      rgba(83, 201, 213, 0.2)
+    );
+
+  transform:
+    scale(0);
+
+  transition:
+    transform 0.35s
+    cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    );
+}
+
+
+.snict-social-link::after {
+  content: "";
+
+  position: absolute;
+
+  top: -90%;
+  left: -70%;
+
+  width: 45%;
+  height: 250%;
+
+  transform:
+    rotate(25deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    );
+
+  transition:
+    left 0.65s ease;
+}
+
+
+.snict-social-link:hover::before {
+  transform:
+    scale(1);
+}
+
+
+.snict-social-link:hover::after {
+  left: 135%;
 }
 
 
@@ -354,8 +641,8 @@
     #087f8c;
 
   transform:
-    translateY(-5px)
-    scale(1.06);
+    translateY(-6px)
+    scale(1.08);
 
   box-shadow:
     0 12px 25px
@@ -363,18 +650,75 @@
 }
 
 
+.snict-social-link:nth-child(1) {
+  animation:
+    snictSocialIn
+    0.5s
+    0.42s
+    both;
+}
+
+
+.snict-social-link:nth-child(2) {
+  animation:
+    snictSocialIn
+    0.5s
+    0.48s
+    both;
+}
+
+
+.snict-social-link:nth-child(3) {
+  animation:
+    snictSocialIn
+    0.5s
+    0.54s
+    both;
+}
+
+
+.snict-social-link:nth-child(4) {
+  animation:
+    snictSocialIn
+    0.5s
+    0.60s
+    both;
+}
+
+
 /* =========================================================
    FOOTER COLUMNS
-========================================================= */
+   ========================================================= */
 
 .snict-footer-column {
   min-width: 0;
+
+  animation:
+    snictColumnIn
+    0.7s
+    cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    )
+    both;
+}
+
+
+.snict-footer-column:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+
+.snict-footer-column:nth-child(3) {
+  animation-delay: 0.24s;
 }
 
 
 /* =========================================================
    COLUMN HEADINGS
-========================================================= */
+   ========================================================= */
 
 .snict-footer-column h3 {
   position: relative;
@@ -397,12 +741,12 @@
   letter-spacing: 0.05em;
 
   text-transform: uppercase;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-
-/* =========================================================
-   HEADING LINE
-========================================================= */
 
 .snict-footer-column h3::after {
   content: "";
@@ -413,7 +757,7 @@
   bottom: 0;
 
   width: 34px;
-  height: 2px;
+  height: 3px;
 
   background:
     linear-gradient(
@@ -424,8 +768,21 @@
 
   border-radius: 10px;
 
+  box-shadow:
+    0 2px 9px
+    rgba(8, 127, 140, 0.16);
+
   transition:
     width 0.3s ease;
+}
+
+
+.snict-footer-column:hover h3 {
+  color:
+    #087f8c !important;
+
+  transform:
+    translateX(2px);
 }
 
 
@@ -435,8 +792,8 @@
 
 
 /* =========================================================
-   FOOTER LINKS
-========================================================= */
+   QUICK LINKS
+   ========================================================= */
 
 .snict-footer-links {
   display: flex;
@@ -448,6 +805,8 @@
 
 
 .snict-footer-links a {
+  position: relative;
+
   display: flex;
 
   align-items: center;
@@ -475,7 +834,46 @@
 }
 
 
+.snict-footer-links a::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -3px;
+
+  width: 0;
+  height: 1px;
+
+  border-radius: 2px;
+
+  background:
+    #087f8c;
+
+  transition:
+    width 0.3s ease;
+}
+
+
+.snict-footer-links a:hover {
+  color:
+    #087f8c;
+
+  transform:
+    translateX(6px);
+}
+
+
+.snict-footer-links a:hover::before {
+  width:
+    calc(100% - 2px);
+}
+
+
 .snict-footer-links a svg {
+  color:
+    #087f8c;
+
   opacity: 0;
 
   transform:
@@ -483,15 +881,13 @@
 
   transition:
     opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-
-.snict-footer-links a:hover {
-  color: #087f8c;
-
-  transform:
-    translateX(4px);
+    transform 0.3s
+    cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    );
 }
 
 
@@ -504,8 +900,8 @@
 
 
 /* =========================================================
-   CONTACT
-========================================================= */
+   CONTACT SECTION
+   ========================================================= */
 
 .snict-footer-contact {
   display: flex;
@@ -518,56 +914,62 @@
 
 /* =========================================================
    CONTACT ITEM
-========================================================= */
+   ========================================================= */
 
 .snict-footer-contact-item {
+  position: relative;
+
   display: flex;
 
   align-items: center;
 
   gap: 14px;
 
+  padding:
+    7px
+    9px
+    7px
+    0;
+
   color: #58737a;
 
   font-size: 16px;
 
   line-height: 1.5;
+
+  border-radius: 14px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    padding-left 0.3s ease;
 }
 
-/* =========================================================
-   ADDRESS — CLEAN MULTI-LINE ALIGNMENT
-========================================================= */
 
-.snict-footer-address-item {
-  align-items: flex-start;
-}
+.snict-footer-contact-item:hover {
+  transform:
+    translateX(4px);
 
-.snict-footer-address-item .snict-footer-contact-icon {
-  margin-top: 2px;
-}
+  padding-left:
+    7px;
 
-.snict-footer-address {
-  flex: 1;
-  min-width: 0;
-}
-
-.snict-footer-address span {
-  display: block;
-  color: #58737a;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.7;
-  text-align: left;
-  word-break: normal;
-  overflow-wrap: break-word;
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.5
+    );
 }
 
 
 /* =========================================================
    CONTACT ICON
-========================================================= */
+   ========================================================= */
 
 .snict-footer-contact-icon {
+  position: relative;
+
   width: 44px;
   height: 44px;
 
@@ -592,33 +994,80 @@
 
   border-radius: 12px;
 
+  overflow: hidden;
+
+  box-shadow:
+    0 7px 20px
+    rgba(20, 72, 80, 0.05);
+
   transition:
     transform 0.25s ease,
     background 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.snict-footer-contact-icon::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  border:
+    1px solid
+    rgba(
+      83,
+      201,
+      213,
+      0.12
+    );
+
+  animation:
+    snictContactRing
+    3s
+    ease-in-out
+    infinite;
 }
 
 
 .snict-footer-contact-item:hover
 .snict-footer-contact-icon {
-  color: #ffffff;
+  color:
+    #ffffff;
 
   background:
     #087f8c;
 
   transform:
-    translateY(-2px);
+    translateY(-3px)
+    rotate(-2deg)
+    scale(1.05);
+
+  box-shadow:
+    0 12px 25px
+    rgba(
+      8,
+      127,
+      140,
+      0.13
+    );
 }
 
 
 /* =========================================================
    CONTACT LINKS
-========================================================= */
+   ========================================================= */
 
 .snict-footer-contact-item a {
-  color: #58737a;
+  color:
+    #58737a;
 
-  text-decoration: none;
+  text-decoration:
+    none;
 
   transition:
     color 0.25s ease;
@@ -626,21 +1075,149 @@
 
 
 .snict-footer-contact-item a:hover {
-  color: #087f8c;
+  color:
+    #087f8c;
 }
 
 
 /* =========================================================
-   BOTTOM
-========================================================= */
+   OFFICE ADDRESS
+   ========================================================= */
+
+.snict-footer-address-item {
+  align-items:
+    flex-start;
+
+  gap:
+    14px;
+}
+
+
+.snict-footer-address-item
+.snict-footer-contact-icon {
+  flex-shrink: 0;
+
+  margin-top:
+    2px;
+}
+
+
+/* =========================================================
+   ADDRESS CONTAINER
+   ========================================================= */
+
+.snict-footer-address {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  flex: 1;
+
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 0;
+
+  font-style: normal;
+
+  text-align: left;
+}
+
+
+/* =========================================================
+   OFFICE TITLE
+   ========================================================= */
+
+.snict-footer-office-title {
+  display: block;
+
+  width: 100%;
+
+  margin:
+    0 0 5px;
+
+  padding: 0;
+
+  color:
+    #16383e !important;
+
+  font-size:
+    14px !important;
+
+  font-weight:
+    800 !important;
+
+  line-height:
+    1.45 !important;
+
+  letter-spacing:
+    0.03em;
+
+  text-align:
+    left;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =========================================================
+   ADDRESS LINES
+   ========================================================= */
+
+.snict-footer-address span {
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  color:
+    #58737a;
+
+  font-size:
+    15px;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.65;
+
+  text-align:
+    left;
+
+  white-space:
+    normal;
+
+  word-break:
+    normal;
+
+  overflow-wrap:
+    break-word;
+}
+
+
+/* =========================================================
+   BOTTOM FOOTER
+   ========================================================= */
 
 .snict-footer-bottom {
-  width: min(
-    1800px,
-    calc(100% - 100px)
-  );
+  position: relative;
 
-  margin: 0 auto;
+  width:
+    min(
+      1800px,
+      calc(100% - 100px)
+    );
+
+  margin:
+    0 auto;
 
   padding:
     27px 0
@@ -649,63 +1226,99 @@
   border-top:
     1px solid #d9edef;
 
-  display: flex;
+  display: grid;
 
-  align-items: center;
-  justify-content: space-between;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
 
-  gap: 30px;
+  align-items:
+    center;
+
+  gap:
+    24px;
+
+  animation:
+    snictTextFadeUp
+    0.7s
+    0.45s
+    cubic-bezier(
+      0.2,
+      0.8,
+      0.2,
+      1
+    )
+    both;
 }
 
 
 /* =========================================================
    COPYRIGHT
-========================================================= */
+   ========================================================= */
+
+.snict-footer-bottom
+> p:first-child {
+  justify-self:
+    start;
+}
+
 
 .snict-footer-bottom p {
   margin: 0;
 
-  color: #688188;
+  color:
+    #688188;
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  font-weight: 500;
+  font-weight:
+    500;
 
-  line-height: 1.5;
+  line-height:
+    1.5;
 }
 
 
 /* =========================================================
-   BOTTOM LINKS
-========================================================= */
+   POWERED BY
+   ========================================================= */
 
-.snict-footer-bottom-links {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: flex-end;
-
-  gap: 25px;
-
-  flex-wrap: wrap;
-}
-
-
-.snict-footer-bottom-links > a {
+.snict-footer-powered-by {
   display: inline-flex;
 
   align-items: center;
 
-  gap: 7px;
+  justify-content: center;
 
-  color: #637d83;
+  gap: 5px;
 
-  font-size: 14px;
+  justify-self:
+    center;
 
-  font-weight: 550;
+  margin: 0;
 
-  text-decoration: none;
+  white-space:
+    nowrap;
+}
+
+
+.snict-footer-company-link {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  color:
+    #087f8c;
+
+  font-weight:
+    750;
+
+  text-decoration:
+    none;
 
   transition:
     color 0.25s ease,
@@ -713,33 +1326,186 @@
 }
 
 
-.snict-footer-bottom-links > a:hover {
-  color: #087f8c;
+.snict-footer-company-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: -3px;
+
+  height: 1px;
+
+  border-radius: 2px;
+
+  background:
+    #087f8c;
+
+  transform:
+    scaleX(0);
+
+  transform-origin:
+    right;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.snict-footer-company-link:hover {
+  color:
+    #075f69;
 
   transform:
     translateY(-1px);
 }
 
 
+.snict-footer-company-link:hover::after {
+  transform:
+    scaleX(1);
+
+  transform-origin:
+    left;
+}
+
+
+/* =========================================================
+   BOTTOM LINKS
+   ========================================================= */
+
+.snict-footer-bottom-links {
+  display: flex;
+
+  align-items: center;
+
+  justify-content:
+    flex-end;
+
+  justify-self:
+    end;
+
+  gap:
+    25px;
+
+  flex-wrap:
+    wrap;
+}
+
+
+.snict-footer-bottom-links
+> a {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color:
+    #637d83;
+
+  font-size:
+    14px;
+
+  font-weight:
+    550;
+
+  text-decoration:
+    none;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.snict-footer-bottom-links
+> a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: -4px;
+
+  height: 1px;
+
+  transform:
+    scaleX(0);
+
+  transform-origin:
+    right;
+
+  background:
+    #087f8c;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.snict-footer-bottom-links
+> a:hover {
+  color:
+    #087f8c;
+
+  transform:
+    translateY(-1px);
+}
+
+
+.snict-footer-bottom-links
+> a:hover::after {
+  transform:
+    scaleX(1);
+
+  transform-origin:
+    left;
+}
+
+
 /* =========================================================
    ADMIN LOGIN
-========================================================= */
+   ========================================================= */
 
 .snict-footer-admin-link {
+  position: relative;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
   padding:
     10px 14px;
 
   border:
     1px solid #d0e8eb;
 
-  border-radius: 11px;
+  border-radius:
+    11px;
 
   background:
-    rgba(255, 255, 255, 0.75);
+    rgba(
+      255,
+      255,
+      255,
+      0.75
+    );
 
   box-shadow:
     0 5px 15px
-    rgba(20, 72, 80, 0.04);
+    rgba(
+      20,
+      72,
+      80,
+      0.04
+    );
 
   transition:
     color 0.25s ease,
@@ -750,8 +1516,45 @@
 }
 
 
+.snict-footer-admin-link::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(
+        83,
+        201,
+        213,
+        0.18
+      ),
+      transparent 80%
+    );
+
+  transform:
+    translateX(-100%);
+
+  transition:
+    transform 0.7s ease;
+}
+
+
+.snict-footer-admin-link:hover::before {
+  transform:
+    translateX(100%);
+}
+
+
 .snict-footer-admin-link:hover {
-  color: #087f8c !important;
+  color:
+    #087f8c !important;
 
   background:
     #f0fafb;
@@ -764,13 +1567,18 @@
 
   box-shadow:
     0 9px 20px
-    rgba(8, 127, 140, 0.10);
+    rgba(
+      8,
+      127,
+      140,
+      0.1
+    );
 }
 
 
 /* =========================================================
-   TABLET
-========================================================= */
+   TABLET - 1200px
+   ========================================================= */
 
 @media (max-width: 1200px) {
 
@@ -795,7 +1603,8 @@
 
 
   .snict-footer-description {
-    max-width: 650px;
+    max-width:
+      650px;
   }
 
 
@@ -808,8 +1617,8 @@
 
 
 /* =========================================================
-   TABLET / SMALL LAPTOP
-========================================================= */
+   TABLET / SMALL LAPTOP - 900px
+   ========================================================= */
 
 @media (max-width: 900px) {
 
@@ -824,7 +1633,8 @@
       50px 35px;
 
     padding:
-      55px 0 45px;
+      55px 0
+      45px;
   }
 
 
@@ -838,35 +1648,72 @@
     width:
       calc(100% - 50px);
 
-    flex-direction: column;
+    grid-template-columns:
+      1fr 1fr;
 
-    align-items: flex-start;
+    row-gap:
+      18px;
+  }
+
+
+  .snict-footer-bottom
+  > p:first-child {
+    justify-self:
+      start;
+  }
+
+
+  .snict-footer-powered-by {
+    justify-self:
+      end;
   }
 
 
   .snict-footer-bottom-links {
-    justify-content: flex-start;
+    grid-column:
+      1 / -1;
+
+    justify-self:
+      center;
   }
 
-}
 
-
-/* =========================================================
-   ADDRESS RESPONSIVE TUNING
-========================================================= */
-
-@media (max-width: 900px) {
   .snict-footer-address span {
-    font-size: 14px;
-    line-height: 1.65;
+    font-size:
+      14px;
+
+    line-height:
+      1.65;
   }
+
 }
 
+
 /* =========================================================
-   MOBILE
-========================================================= */
+   MOBILE - 650px
+   ========================================================= */
 
 @media (max-width: 650px) {
+
+  .snict-footer {
+    background:
+      radial-gradient(
+        circle at 90% 8%,
+        rgba(
+          83,
+          201,
+          213,
+          0.1
+        ),
+        transparent 30%
+      ),
+      linear-gradient(
+        135deg,
+        #f9fdfe,
+        #eef8f9
+      );
+  }
+
 
   .snict-footer-grid {
     width:
@@ -879,7 +1726,8 @@
       42px;
 
     padding:
-      48px 0 40px;
+      48px 0
+      40px;
   }
 
 
@@ -890,68 +1738,141 @@
 
 
   .snict-footer-logo {
-    gap: 13px;
+    gap:
+      13px;
+
+    align-items:
+      center;
   }
 
 
   .snict-footer-logo-mark {
-    width: 72px;
-    height: 72px;
+    width:
+      72px;
 
-    border-radius: 15px;
+    height:
+      72px;
+
+    border-radius:
+      15px;
   }
 
 
   .snict-footer-logo-image {
-    width: 62px;
-    height: 62px;
+    width:
+      62px;
+
+    height:
+      62px;
   }
 
 
   .snict-footer-brand-name {
-    font-size: 28px !important;
+    font-size:
+      28px !important;
   }
 
 
   .snict-footer-brand-description {
-    font-size: 11px;
+    font-size:
+      11px;
 
-    line-height: 1.4;
+    line-height:
+      1.4;
   }
 
 
   .snict-footer-description {
-    margin-top: 24px;
+    margin-top:
+      24px;
 
-    font-size: 15px;
+    font-size:
+      15px;
 
-    line-height: 1.75;
+    line-height:
+      1.75;
   }
 
 
   .snict-footer-social {
-    margin-top: 23px;
+    margin-top:
+      23px;
   }
 
 
   .snict-social-link {
-    width: 43px;
-    height: 43px;
+    width:
+      43px;
+
+    height:
+      43px;
+  }
+
+
+  .snict-social-link:hover {
+    transform:
+      translateY(-4px)
+      scale(1.05);
   }
 
 
   .snict-footer-column h3 {
-    font-size: 16px;
+    font-size:
+      16px;
   }
 
 
   .snict-footer-links a {
-    font-size: 15px;
+    font-size:
+      15px;
   }
 
 
   .snict-footer-contact-item {
-    font-size: 15px;
+    font-size:
+      15px;
+  }
+
+
+  /* =======================================================
+     MOBILE ADDRESS
+     ======================================================= */
+
+  .snict-footer-address-item {
+    align-items:
+      flex-start;
+
+    gap:
+      12px;
+  }
+
+
+  .snict-footer-address {
+    width:
+      calc(
+        100% - 56px
+      );
+
+    flex:
+      1 1 auto;
+  }
+
+
+  .snict-footer-office-title {
+    font-size:
+      13px !important;
+
+    margin-bottom:
+      4px;
+  }
+
+
+  .snict-footer-address span {
+    font-size:
+      14px;
+
+    line-height:
+      1.65;
   }
 
 
@@ -959,41 +1880,75 @@
     width:
       calc(100% - 36px);
 
+    display:
+      flex;
+
+    flex-direction:
+      column;
+
+    align-items:
+      flex-start;
+
+    gap:
+      14px;
+
     padding:
-      24px 0 28px;
+      24px 0
+      28px;
+  }
 
-    align-items: flex-start;
 
-    gap: 20px;
+  .snict-footer-bottom
+  > p:first-child,
+  .snict-footer-powered-by,
+  .snict-footer-bottom-links {
+    width:
+      100%;
+
+    justify-self:
+      auto;
   }
 
 
   .snict-footer-bottom p {
-    font-size: 13px;
+    font-size:
+      13px;
+  }
+
+
+  .snict-footer-powered-by {
+    justify-content:
+      flex-start;
+
+    white-space:
+      normal;
   }
 
 
   .snict-footer-bottom-links {
-    width: 100%;
+    align-items:
+      flex-start;
 
-    align-items: flex-start;
+    justify-content:
+      flex-start;
 
-    justify-content: flex-start;
-
-    gap: 15px;
+    gap:
+      15px;
   }
 
 
-  .snict-footer-bottom-links > a {
-    font-size: 13px;
+  .snict-footer-bottom-links
+  > a {
+    font-size:
+      13px;
   }
 
 }
 
 
 /* =========================================================
-   VERY SMALL MOBILE
-========================================================= */
+   VERY SMALL MOBILE - 400px
+   ========================================================= */
 
 @media (max-width: 400px) {
 
@@ -1010,780 +1965,353 @@
 
 
   .snict-footer-logo {
-    align-items: flex-start;
+    align-items:
+      flex-start;
   }
 
 
   .snict-footer-brand-name {
-    font-size: 25px !important;
+    font-size:
+      25px !important;
 
-    letter-spacing: 0.07em;
+    letter-spacing:
+      0.07em;
   }
 
 
   .snict-footer-brand-description {
-    font-size: 10px;
+    font-size:
+      10px;
+  }
+
+
+  .snict-footer-address-item {
+    gap:
+      10px;
+  }
+
+
+  .snict-footer-contact-icon {
+    width:
+      40px;
+
+    height:
+      40px;
+  }
+
+
+  .snict-footer-address {
+    width:
+      calc(
+        100% - 50px
+      );
+  }
+
+
+  .snict-footer-address span {
+    font-size:
+      13px;
+
+    line-height:
+      1.6;
+  }
+
+
+  .snict-footer-office-title {
+    font-size:
+      12px !important;
   }
 
 
   .snict-footer-bottom-links {
-    flex-direction: column;
+    flex-direction:
+      column;
 
-    gap: 12px;
+    gap:
+      12px;
   }
 
+
+  .snict-footer-powered-by {
+    font-size:
+      13px;
+  }
+
+
+  .snict-footer-company-link {
+    font-weight:
+      750;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.snict-footer a:focus-visible {
+  outline:
+    3px solid
+    rgba(
+      8,
+      127,
+      140,
+      0.28
+    );
+
+  outline-offset:
+    4px;
+
+  border-radius:
+    8px;
 }
 
 
 /* =========================================================
    REDUCED MOTION
-========================================================= */
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .snict-footer *,
-  .snict-footer *::before,
-  .snict-footer *::after {
-    transition: none !important;
-
-    animation: none !important;
-  }
-
-}
-
-/* =========================================================
-   SNICT FOOTER — PREMIUM MOTION & INTERACTION UPGRADE
-   Existing layout/classes preserved
-========================================================= */
-
-.snict-footer {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(circle at 82% 12%, rgba(83,201,213,.13), transparent 26%),
-    radial-gradient(circle at 8% 88%, rgba(8,127,140,.08), transparent 25%),
-    linear-gradient(135deg, #f9fdfe 0%, #f3fafb 48%, #edf8fa 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
-  animation: snictFooterReveal .8s cubic-bezier(.2,.8,.2,1) both;
-}
-
-/* Animated ambient orbs */
-.snict-footer::before,
-.snict-footer::after {
-  will-change: transform;
-  filter: blur(2px);
-}
-
-.snict-footer::before {
-  animation: snictFooterOrbRight 11s ease-in-out infinite;
-}
-
-.snict-footer::after {
-  animation: snictFooterOrbLeft 14s ease-in-out infinite;
-}
-
-/* Subtle grid texture */
-.snict-footer-grid {
-  position: relative;
-}
-
-.snict-footer-grid::before {
-  content: "";
-  position: absolute;
-  inset: 18px 0 auto;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(8,127,140,.08),
-    transparent
-  );
-  pointer-events: none;
-}
-
-/* =========================================================
-   BRAND — PREMIUM ENTRANCE
-========================================================= */
-
-.snict-footer-brand {
-  animation: snictFooterBrandIn .7s .08s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.snict-footer-logo {
-  position: relative;
-}
-
-.snict-footer-logo-mark {
-  position: relative;
-  box-shadow:
-    0 15px 38px rgba(17,77,86,.09),
-    inset 0 1px 0 rgba(255,255,255,.9);
-  will-change: transform;
-}
-
-.snict-footer-logo-mark::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(8,127,140,.28),
-    transparent 42%,
-    rgba(83,201,213,.28)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: .65;
-  pointer-events: none;
-}
-
-.snict-footer-logo-mark::after {
-  content: "";
-  position: absolute;
-  top: -30%;
-  left: -80%;
-  width: 45%;
-  height: 170%;
-  transform: rotate(22deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.75),
-    transparent
-  );
-  pointer-events: none;
-  animation: snictLogoShine 5.5s 1s ease-in-out infinite;
-}
-
-.snict-footer-logo:hover .snict-footer-logo-mark {
-  transform: translateY(-5px) rotate(-1deg) scale(1.045);
-  box-shadow:
-    0 22px 45px rgba(17,77,86,.14),
-    0 0 0 5px rgba(8,127,140,.045);
-}
-
-.snict-footer-logo-image {
-  position: relative;
-  z-index: 1;
-  transition: transform .4s cubic-bezier(.2,.8,.2,1);
-}
-
-.snict-footer-logo:hover .snict-footer-logo-image {
-  transform: scale(1.06);
-}
-
-.snict-footer-brand-name {
-  background: linear-gradient(
-    90deg,
-    #16383e,
-    #087f8c,
-    #16383e
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  animation: snictBrandGradient 6s ease-in-out infinite;
-}
-
-.snict-footer-brand-description {
-  animation: snictTextFadeUp .65s .2s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.snict-footer-description {
-  animation: snictTextFadeUp .7s .28s cubic-bezier(.2,.8,.2,1) both;
-}
-
-/* =========================================================
-   SOCIAL — PREMIUM ICON BUTTONS
-========================================================= */
-
-.snict-footer-social {
-  animation: snictTextFadeUp .7s .36s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.snict-social-link {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  will-change: transform;
-}
-
-.snict-social-link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(8,127,140,.12),
-    rgba(83,201,213,.20)
-  );
-  transform: scale(0);
-  transition: transform .35s cubic-bezier(.2,.8,.2,1);
-}
-
-.snict-social-link::after {
-  content: "";
-  position: absolute;
-  top: -90%;
-  left: -70%;
-  width: 45%;
-  height: 250%;
-  transform: rotate(25deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.7),
-    transparent
-  );
-  transition: left .65s ease;
-}
-
-.snict-social-link:hover::before {
-  transform: scale(1);
-}
-
-.snict-social-link:hover::after {
-  left: 135%;
-}
-
-.snict-social-link:hover {
-  transform: translateY(-6px) scale(1.08);
-}
-
-.snict-social-link:nth-child(1) { animation: snictSocialIn .5s .42s both; }
-.snict-social-link:nth-child(2) { animation: snictSocialIn .5s .48s both; }
-.snict-social-link:nth-child(3) { animation: snictSocialIn .5s .54s both; }
-.snict-social-link:nth-child(4) { animation: snictSocialIn .5s .60s both; }
-.snict-social-link:nth-child(5) { animation: snictSocialIn .5s .66s both; }
-
-/* =========================================================
-   COLUMNS — STAGGERED PREMIUM ENTRANCE
-========================================================= */
-
-.snict-footer-column {
-  animation: snictColumnIn .7s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.snict-footer-column:nth-child(2) { animation-delay: .16s; }
-.snict-footer-column:nth-child(3) { animation-delay: .24s; }
-.snict-footer-column:nth-child(4) { animation-delay: .32s; }
-
-.snict-footer-column h3 {
-  transition:
-    color .3s ease,
-    transform .3s ease;
-}
-
-.snict-footer-column:hover h3 {
-  color: #087f8c !important;
-  transform: translateX(2px);
-}
-
-.snict-footer-column h3::after {
-  height: 3px;
-  box-shadow: 0 2px 9px rgba(8,127,140,.16);
-}
-
-/* =========================================================
-   LINKS — SLIDE + ARROW REVEAL
-========================================================= */
-
-.snict-footer-links a {
-  position: relative;
-  width: fit-content;
-}
-
-.snict-footer-links a::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  width: 0;
-  height: 1px;
-  border-radius: 2px;
-  background: #087f8c;
-  transition: width .3s ease;
-}
-
-.snict-footer-links a:hover::before {
-  width: calc(100% - 2px);
-}
-
-.snict-footer-links a svg {
-  color: #087f8c;
-  transition:
-    opacity .25s ease,
-    transform .3s cubic-bezier(.2,.8,.2,1);
-}
-
-.snict-footer-links a:hover {
-  transform: translateX(6px);
-}
-
-/* =========================================================
-   CONTACT — INTERACTIVE CARDS
-========================================================= */
-
-.snict-footer-contact-item {
-  position: relative;
-  padding: 7px 9px 7px 0;
-  border-radius: 14px;
-  transition:
-    transform .3s ease,
-    background .3s ease,
-    padding-left .3s ease;
-}
-
-.snict-footer-contact-item:hover {
-  transform: translateX(4px);
-  padding-left: 7px;
-  background: rgba(255,255,255,.5);
-}
-
-.snict-footer-contact-icon {
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 7px 20px rgba(20,72,80,.05);
-}
-
-.snict-footer-contact-icon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid rgba(83,201,213,.12);
-  animation: snictContactRing 3s ease-in-out infinite;
-}
-
-.snict-footer-contact-item:hover .snict-footer-contact-icon {
-  transform: translateY(-3px) rotate(-2deg) scale(1.05);
-  box-shadow: 0 12px 25px rgba(8,127,140,.13);
-}
-
-/* =========================================================
-   BOTTOM BAR
-========================================================= */
-
-.snict-footer-bottom {
-  position: relative;
-  animation: snictTextFadeUp .7s .45s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.snict-footer-bottom p {
-  transition: color .25s ease;
-}
-
-.snict-footer-bottom:hover p {
-  color: #526f76;
-}
-
-.snict-footer-bottom-links > a {
-  position: relative;
-}
-
-.snict-footer-bottom-links > a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 1px;
-  transform: scaleX(0);
-  transform-origin: right;
-  background: #087f8c;
-  transition: transform .3s ease;
-}
-
-.snict-footer-bottom-links > a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* =========================================================
-   ADMIN LOGIN — SPECIAL PREMIUM BUTTON
-========================================================= */
-
-.snict-footer-admin-link {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.snict-footer-admin-link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(83,201,213,.18),
-    transparent 80%
-  );
-  transform: translateX(-100%);
-  transition: transform .7s ease;
-}
-
-.snict-footer-admin-link:hover::before {
-  transform: translateX(100%);
-}
-
-/* =========================================================
-   KEYFRAMES
-========================================================= */
-
-@keyframes snictFooterReveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes snictFooterOrbRight {
-  0%, 100% {
-    transform: translate3d(0,0,0) scale(1);
-  }
-  50% {
-    transform: translate3d(-55px,35px,0) scale(1.12);
-  }
-}
-
-@keyframes snictFooterOrbLeft {
-  0%, 100% {
-    transform: translate3d(0,0,0) scale(1);
-  }
-  50% {
-    transform: translate3d(45px,-30px,0) scale(1.1);
-  }
-}
-
-@keyframes snictLogoShine {
-  0%, 65%, 100% {
-    left: -80%;
-  }
-  82% {
-    left: 135%;
-  }
-}
-
-@keyframes snictBrandGradient {
-  0%, 100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-}
-
-@keyframes snictTextFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes snictSocialIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(.88);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes snictColumnIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes snictContactRing {
-  0%, 100% {
-    opacity: 0;
-    transform: scale(.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-/* =========================================================
-   MOBILE PREMIUM TUNING
-========================================================= */
-
-@media (max-width: 650px) {
-  .snict-footer {
-    background:
-      radial-gradient(circle at 90% 8%, rgba(83,201,213,.10), transparent 30%),
-      linear-gradient(135deg, #f9fdfe, #eef8f9);
-  }
-
-  .snict-footer-logo:hover .snict-footer-logo-mark {
-    transform: translateY(-3px) scale(1.025);
-  }
-
-  .snict-footer-contact-item:hover {
-    transform: translateX(2px);
-  }
-
-  .snict-social-link:hover {
-    transform: translateY(-4px) scale(1.05);
-  }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-
-.snict-footer a:focus-visible {
-  outline: 3px solid rgba(8,127,140,.28);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
-@media (prefers-reduced-motion: reduce) {
   .snict-footer,
   .snict-footer *,
   .snict-footer *::before,
   .snict-footer *::after {
-    animation: none !important;
-    transition: none !important;
+    animation:
+      none !important;
+
+    transition:
+      none !important;
   }
+
 
   .snict-footer-links a:hover,
   .snict-footer-contact-item:hover,
   .snict-social-link:hover,
-  .snict-footer-admin-link:hover {
-    transform: none !important;
+  .snict-footer-admin-link:hover,
+  .snict-footer-logo:hover
+  .snict-footer-logo-mark {
+    transform:
+      none !important;
   }
+
 }
 
 
 /* =========================================================
-   UTF TECHNOLOGIES — POWERED BY
+   KEYFRAMES
    ========================================================= */
 
-.snict-footer-powered-by {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin: 0;
-  white-space: nowrap;
-}
+@keyframes snictFooterReveal {
 
-.snict-footer-company-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: #087f8c;
-  font-weight: 750;
-  text-decoration: none;
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
-}
+  from {
+    opacity:
+      0;
 
-.snict-footer-company-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 1px;
-  border-radius: 2px;
-  background: #087f8c;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
-}
-
-.snict-footer-company-link:hover {
-  color: #075f69;
-  transform: translateY(-1px);
-}
-
-.snict-footer-company-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-
-/* =========================================================
-   OFFICE ADDRESS — FINAL ALIGNMENT
-   ========================================================= */
-
-.snict-footer-address {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  font-style: normal;
-  text-align: left;
-}
-
-.snict-footer-office-title {
-  margin-bottom: 3px;
-  color: #16383e !important;
-  font-size: 14px !important;
-  font-weight: 800 !important;
-  line-height: 1.45 !important;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.snict-footer-address span {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  color: #58737a;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.65;
-  text-align: left;
-}
-
-.snict-footer-address-item {
-  align-items: flex-start;
-}
-
-.snict-footer-address-item
-.snict-footer-contact-icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-
-/* =========================================================
-   BOTTOM BAR — THREE SECTION ALIGNMENT
-   ========================================================= */
-
-.snict-footer-bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-}
-
-.snict-footer-bottom > p:first-child {
-  justify-self: start;
-}
-
-.snict-footer-powered-by {
-  justify-self: center;
-}
-
-.snict-footer-bottom-links {
-  justify-self: end;
-}
-
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 1100px) {
-  .snict-footer-bottom {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 18px;
+    transform:
+      translateY(18px);
   }
 
-  .snict-footer-bottom > p:first-child {
-    justify-self: start;
+  to {
+    opacity:
+      1;
+
+    transform:
+      translateY(0);
   }
 
-  .snict-footer-powered-by {
-    justify-self: end;
-  }
-
-  .snict-footer-bottom-links {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
 }
 
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+@keyframes snictFooterBrandIn {
 
-@media (max-width: 650px) {
-  .snict-footer-bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+  from {
+    opacity:
+      0;
+
+    transform:
+      translateY(20px);
   }
 
-  .snict-footer-bottom > p:first-child,
-  .snict-footer-powered-by,
-  .snict-footer-bottom-links {
-    width: 100%;
-    justify-self: auto;
+  to {
+    opacity:
+      1;
+
+    transform:
+      translateY(0);
   }
 
-  .snict-footer-powered-by {
-    justify-content: flex-start;
-    white-space: normal;
-  }
-
-  .snict-footer-bottom-links {
-    justify-content: flex-start;
-  }
-
-  .snict-footer-address span {
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  .snict-footer-office-title {
-    font-size: 13px !important;
-  }
 }
 
 
-/* =========================================================
-   VERY SMALL MOBILE
-   ========================================================= */
+@keyframes snictFooterOrbRight {
 
-@media (max-width: 400px) {
-  .snict-footer-powered-by {
-    font-size: 13px;
+  0%,
+  100% {
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(1);
   }
 
-  .snict-footer-company-link {
-    font-weight: 750;
+  50% {
+    transform:
+      translate3d(
+        -55px,
+        35px,
+        0
+      )
+      scale(1.12);
   }
 
-  .snict-footer-address span {
-    font-size: 13px;
-    line-height: 1.6;
+}
+
+
+@keyframes snictFooterOrbLeft {
+
+  0%,
+  100% {
+    transform:
+      translate3d(
+        0,
+        0,
+        0
+      )
+      scale(1);
   }
+
+  50% {
+    transform:
+      translate3d(
+        45px,
+        -30px,
+        0
+      )
+      scale(1.1);
+  }
+
+}
+
+
+@keyframes snictLogoShine {
+
+  0%,
+  65%,
+  100% {
+    left:
+      -80%;
+  }
+
+  82% {
+    left:
+      135%;
+  }
+
+}
+
+
+@keyframes snictBrandGradient {
+
+  0%,
+  100% {
+    background-position:
+      0% center;
+  }
+
+  50% {
+    background-position:
+      100% center;
+  }
+
+}
+
+
+@keyframes snictTextFadeUp {
+
+  from {
+    opacity:
+      0;
+
+    transform:
+      translateY(15px);
+  }
+
+  to {
+    opacity:
+      1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+@keyframes snictSocialIn {
+
+  from {
+    opacity:
+      0;
+
+    transform:
+      translateY(12px)
+      scale(0.88);
+  }
+
+  to {
+    opacity:
+      1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+
+@keyframes snictColumnIn {
+
+  from {
+    opacity:
+      0;
+
+    transform:
+      translateY(20px);
+  }
+
+  to {
+    opacity:
+      1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+@keyframes snictContactRing {
+
+  0%,
+  100% {
+    opacity:
+      0;
+
+    transform:
+      scale(0.95);
+  }
+
+  50% {
+    opacity:
+      1;
+
+    transform:
+      scale(1.08);
+  }
+
 }

@@ -1561,7 +1561,7 @@ function Home() {
                 <div>
 
                   <strong>
-                    Technology
+                    Technologies
                   </strong>
 
                   <span>
