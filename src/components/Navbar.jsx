@@ -1678,20 +1678,7 @@ function Navbar() {
 
                 {/* OUR TEAM */}
 
-                <Link
-                  to="/team"
-                  onClick={closeMenu}
-                >
-
-                  <span>
-                    Members
-                  </span>
-
-                  <ArrowRight
-                    size={15}
-                  />
-
-                </Link>
+              
 
 
                 {/* MEMBERS */}
@@ -1720,7 +1707,7 @@ function Navbar() {
                 >
 
                   <span>
-                    Placement Committee
+                    Commercial Course Director Faculty 
                   </span>
 
                   <ArrowRight
@@ -1738,7 +1725,7 @@ function Navbar() {
                 >
 
                   <span>
-                    Working Committee
+                    Our Bearers
                   </span>
 
                   <ArrowRight
@@ -1756,7 +1743,7 @@ function Navbar() {
                 >
 
                   <span>
-                    Academic Committee
+                    Organizing Committee
                   </span>
 
                   <ArrowRight
@@ -1774,7 +1761,7 @@ function Navbar() {
                 >
 
                   <span>
-                    Compliance Committee
+                    Scientific Committee
                   </span>
 
                   <ArrowRight
